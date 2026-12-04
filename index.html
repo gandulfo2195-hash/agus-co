@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGUS C.O. | Desarrollo de apps y páginas web</title>
+<meta name="description" content="AGUS C.O. diseña, programa y publica apps y páginas web. Creadores de CONTIGO, la app para personas con discapacidad, sus familias y profesionales.">
+<meta name="theme-color" content="#111317">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AGUS C.O.">
+<meta property="og:title" content="AGUS C.O. | Desarrollo de apps y páginas web">
+<meta property="og:description" content="Diseñamos, programamos y publicamos apps y páginas web. Creadores de CONTIGO.">
+<meta property="og:image" content="img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE empresa de tecnología seria y precisa, con el empuje del logo
+   IDEA una sala de control: grafito, acero y una sola señal roja, con las líneas de velocidad del logo
+   PICTURE un celular real reproduciendo el video de CONTIGO, sobre la banda grafito
+   COLOUR grafito #111317, acero #d5dbe0, blanco, rojo #e8251a solo para acciones
+   TYPE Saira 600/700 + Inter
+   LAYOUT laptop: logo y título a la izquierda, celular con video a la derecha; teléfono: logo, título, video, botones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#111317,#eef1f3);--soft:light-dark(#545c66,#a7b0b9);--steel:light-dark(#e9edf0,#1e2327);--line:light-dark(#d5dbe0,#2c3238);--card:light-dark(#ffffff,#1b1f23);--dark:#111317;--red:#e8251a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Saira,Inter,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:21px}
+p{margin:0}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+button,.btn{font:600 16px Inter,sans-serif;min-height:46px;padding:10px 20px;border-radius:6px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pri{background:var(--red);border-color:var(--red);color:#fff}
+.pri:hover{background:#c91d13;border-color:#c91d13}
+.dk{background:var(--dark);color:#f3f5f7}
+nav{position:sticky;top:0;z-index:5;border-bottom:1px solid #262b31}
+nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:12px max(5vw,16px)}
+.logo{margin-right:auto;display:block}
+.logo img{height:38px;width:auto}
+nav a.l{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;opacity:.85}
+nav a.l:hover{opacity:1;color:#fff}
+.hero{position:relative;overflow:hidden}
+.speed{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hlogo{width:min(420px,80%);height:auto;margin-bottom:28px}
+.hero h1{font-size:clamp(36px,4.8vw,58px)}
+.hero p.lead{font-size:18px;color:#c3cad1;max-width:34em;margin-top:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ghost{color:#fff;border-color:#59616b}
+.ghost:hover{border-color:#fff}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;border-top:1px solid #2c3238;padding-top:22px}
+.figs b{display:block;font:700 clamp(28px,3vw,36px)/1 Saira,sans-serif;color:#fff}
+.figs span{font-size:14px;color:#a7b0b9}
+.phone{justify-self:center;width:min(300px,100%);aspect-ratio:9/19;background:#0a0b0d;border-radius:42px;padding:12px;border:1.5px solid #3a4148;box-shadow:0 30px 60px -20px rgb(0 0 0/.7),inset 0 0 0 1px #1d2126;position:relative}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:30px;background:#1b1f23}
+.phone .cap{position:absolute;left:50%;bottom:-36px;transform:translateX(-50%);white-space:nowrap;font-size:14px;color:#a7b0b9}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.head p{color:var(--soft);max-width:38em;margin-top:10px}
+.kick{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--red);margin-bottom:10px;font-size:15px}
+.kick::before{content:"";width:28px;height:3px;background:var(--red);transform:skewX(-30deg)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.vid{flex:0 0 clamp(180px,22vw,220px);scroll-snap-align:start;border:0;padding:0;background:none;text-align:left;display:block;min-height:0;font-weight:500;cursor:pointer;border-radius:12px}
+.vid .pv{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--steel)}
+.vid img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.vid:hover img{transform:scale(1.03)}
+.play{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.dur{position:absolute;left:10px;bottom:12px;background:rgb(0 0 0/.7);color:#fff;font-size:13px;padding:2px 8px;border-radius:4px}
+.vid .t{display:block;margin-top:10px;font-size:15px;line-height:1.35;color:var(--ink)}
+.nav2{display:flex;gap:10px}
+.nav2 button{width:46px;padding:0;font-size:20px}
+.alt{background:var(--steel)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{border-radius:999px;padding:8px 18px;border:1.5px solid var(--line);font-weight:500;min-height:44px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;width:100%}
+.tools input{width:220px;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/10;background:var(--dark);display:grid;place-items:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb img.tall{object-fit:contain;padding:14px 0}
+.thumb svg{width:100%;height:100%}
+.cb{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--soft);align-items:center}
+.tag{background:var(--steel);color:var(--ink);border-radius:4px;padding:2px 8px;font-weight:600}
+.cb p{color:var(--soft)}
+.cb .acts{margin-top:auto;padding-top:6px}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:40px 20px;text-align:center;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.cols>div{padding:28px 28px 8px 0}
+.cols>div+div{padding-left:28px;border-left:1px solid var(--line)}
+.cols svg{width:48px;height:48px;margin-bottom:16px}
+.cols p,.steps p{color:var(--soft);margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.steps>div{border-top:3px solid var(--ink);padding-top:16px}
+.steps b{font:600 20px Saira,sans-serif}
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact p{color:#c3cad1;margin-top:14px;font-size:18px}
+.mail{background:#1b1f23;border:1px solid #2c3238;border-radius:12px;padding:26px;display:grid;gap:16px}
+.mail .addr{font:600 clamp(18px,2.4vw,26px) Saira,sans-serif;overflow-wrap:anywhere;color:#fff;text-decoration:none}
+.cl{display:grid;gap:6px;color:#c3cad1}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#a7b0b9;border-top:1px solid #262b31}
+footer img{height:28px;width:auto}
+footer button{min-height:44px;border:0;padding:0;font-weight:500;color:#a7b0b9;text-decoration:underline}
+.admin-only{display:none!important}
+body.admin .admin-only{display:inline-flex!important}
+body.admin .admin-bar{display:flex!important}
+.admin-bar{background:var(--red);color:#fff;padding:10px max(5vw,16px);gap:12px;flex-wrap:wrap;align-items:center;font-weight:500}
+.admin-bar button{border-color:#fff}
+dialog{border:0;border-radius:14px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(5 6 8/.75)}
+#dvid{width:auto;background:#000;border-radius:18px}
+#dvid video{height:min(82dvh,760px);width:auto;max-width:calc(100vw - 24px);aspect-ratio:9/16;background:#000}
+#dvid .vbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 16px;color:#fff;font-size:15px}
+.dl{padding:clamp(18px,3vw,32px);display:grid;gap:16px}
+.dtop{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.x{border:0;font-size:28px;padding:0 10px;min-width:46px}
+.dl .thumb{border-radius:10px}
+.dl ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.dl h4{margin:0;font:600 15px Inter,sans-serif;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+form .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.hint{font-weight:400;font-size:13px;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;z-index:20;max-width:calc(100vw - 32px);opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.cols>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .in,.contact .in{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}form .row{grid-template-columns:minmax(0,1fr)}.tools input{width:100%}.phone{width:min(250px,80%);margin-bottom:36px}}
+@media(max-width:480px){.steps,.figs{grid-template-columns:minmax(0,1fr)}.figs{gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vid img{transition:none}}
+</style>
+</head>
+<body>
+<nav class="dk"><div class="in">
+  <a class="logo" href="#inicio" aria-label="AGUS C.O., inicio"><img src="img/logo-light.png" alt="AGUS C.O." width="734" height="220"></a>
+  <a class="l" href="#videos">CONTIGO en video</a>
+  <a class="l" href="#proyectos">Proyectos</a>
+  <a class="l" href="#servicios">Servicios</a>
+  <a class="l" href="#contacto">Contacto</a>
+</div></nav>
+<div class="admin-bar" style="display:none"><span id="admMsg">Modo administrar: los cambios se ven solo en esta computadora hasta que descargues y subas «proyectos.json».</span>
+  <button class="pri" id="addBtn" type="button">+ Agregar proyecto</button>
+  <button type="button" id="ctBtn">Editar contacto</button>
+  <button type="button" id="dlBtn">Descargar proyectos.json</button>
+  <button type="button" id="exitAdm">Salir</button>
+</div>
+
+<header class="hero band dk" id="inicio">
+  <svg class="speed" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="#1d2126"><path d="M760 0h260L760 700H500Z"/></g>
+    <g fill="none" stroke-linecap="round"><path d="M-20 610H420" stroke="#2a3037" stroke-width="3"/><path d="M80 640H520" stroke="#2a3037" stroke-width="2"/><path d="M1030 90h190" stroke="#e8251a" stroke-width="4"/><path d="M1080 112h140" stroke="#3a4148" stroke-width="3"/></g>
+  </svg>
+  <div class="in">
+    <div>
+      <img class="hlogo" src="img/logo-light.png" alt="AGUS C.O." width="734" height="220">
+      <h1>Desarrollo de apps y páginas web</h1>
+      <p class="lead">Diseñamos, programamos y publicamos aplicaciones móviles y sitios web. También producimos los videos y textos para darlos a conocer.</p>
+      <div class="acts"><a class="btn pri" href="#proyectos">Ver proyectos</a><a class="btn ghost" href="#contacto">Escribinos</a></div>
+      <div class="figs">
+        <div><b>32</b><span>pantallas en la app CONTIGO</span></div>
+        <div><b>25</b><span>videos tutoriales producidos</span></div>
+        <div><b>231</b><span>versión actual de CONTIGO</span></div>
+      </div>
+    </div>
+    <div class="phone">
+      <video id="heroVid" src="videos/CONTIGO_01_conoce_contigo.mp4" poster="img/CONTIGO_01_conoce_contigo.jpg" autoplay muted loop playsinline aria-label="Video de presentación de CONTIGO, sin sonido"></video>
+      <span class="cap">CONTIGO · app Android</span>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="videos"><div class="in">
+  <div class="head">
+    <div><div class="kick">Proyecto destacado</div><h2>CONTIGO en video</h2><p>CONTIGO es nuestra app para personas con discapacidad, sus familias y los profesionales que las acompañan. Estos videos muestran cada función en menos de un minuto.</p></div>
+    <div class="nav2"><button type="button" id="prev" aria-label="Videos anteriores">‹</button><button type="button" id="next" aria-label="Videos siguientes">›</button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Videos de CONTIGO"></div>
+</div></section>
+
+<section class="band alt" id="proyectos"><div class="in">
+  <div class="head">
+    <div><div class="kick">Portfolio</div><h2>Proyectos</h2><p>Apps y páginas web desarrolladas por AGUS C.O. Tocá «Revisar el proyecto» para ver qué hace, sus funciones y cómo está hecho.</p></div>
+    <div class="tools" role="group" aria-label="Filtrar proyectos">
+      <button class="chip" type="button" data-f="todos" aria-pressed="true">Todos</button>
+      <button class="chip" type="button" data-f="app" aria-pressed="false">Apps</button>
+      <button class="chip" type="button" data-f="web" aria-pressed="false">Páginas web</button>
+      <input id="q" type="search" placeholder="Buscar proyecto" aria-label="Buscar proyecto">
+    </div>
+  </div>
+  <div class="grid" id="list"></div>
+</div></section>
+
+<section class="band" id="servicios"><div class="in">
+  <div class="head"><div><div class="kick">Servicios</div><h2>Qué hacemos</h2><p>Programación y comunicación en un mismo equipo: construimos el producto y también lo contamos.</p></div></div>
+  <div class="cols">
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="3" width="22" height="42" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 39h8" stroke="#e8251a" stroke-width="3" stroke-linecap="round"/></svg><h3>Apps móviles</h3><p>Aplicaciones Android de punta a punta: diseño de pantallas, programación, pruebas, firma y publicación en Google Play.</p></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="8" width="42" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M3 16h42" stroke="currentColor" stroke-width="2.5"/><path d="M11 26l-4 4 4 4M37 26l4 4-4 4M27 24l-6 12" fill="none" stroke="#e8251a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Páginas web</h3><p>Sitios para empresas, instituciones y emprendimientos, rápidos y prolijos en el celular y en la computadora.</p></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="30" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M34 20l10-6v20l-10-6Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 18l9 6-9 6Z" fill="#e8251a"/></svg><h3>Comunicación y contenido</h3><p>Videos tutoriales, textos para redes, folletos y presentaciones para lanzar y explicar cada producto.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="como"><div class="in">
+  <div class="head"><div><div class="kick">Método</div><h2>Cómo trabajamos</h2></div></div>
+  <div class="steps">
+    <div><b>Relevamiento</b><p>Entendemos la necesidad, quién va a usar el producto y qué tiene que resolver.</p></div>
+    <div><b>Diseño</b><p>Definimos pantallas y recorridos antes de escribir código, con accesibilidad desde el inicio.</p></div>
+    <div><b>Desarrollo y pruebas</b><p>Programamos por versiones que podés probar, con pruebas automáticas en cada entrega.</p></div>
+    <div><b>Lanzamiento</b><p>Publicamos en Google Play o en internet, producimos el material de difusión y seguimos con mejoras.</p></div>
+  </div>
+</div></section>
+
+<section class="band dk contact" id="contacto"><div class="in">
+  <div><div class="kick">Contacto</div><h2>¿Tenés un proyecto en mente?</h2><p>Contanos tu idea para una app o una página web y te respondemos con una propuesta.</p></div>
+  <div class="mail">
+    <div class="cl" id="cl"></div>
+    <div class="acts" style="margin-top:0" id="mailActs"></div>
+  </div>
+</div></section>
+
+<footer class="band dk" style="padding-block:24px"><img src="img/logo-light.png" alt="AGUS C.O." width="734" height="220"><span>© <span id="yr"></span> AGUS C.O. · Desarrollo de apps y páginas web</span><a href="mailto:agus.c.o.arg@gmail.com">agus.c.o.arg@gmail.com</a></footer>
+
+<dialog id="dvid"><div class="vbar"><span id="vt"></span><button class="x" type="button" data-close aria-label="Cerrar video" style="color:#fff">×</button></div><video id="vp" controls playsinline></video></dialog>
+<dialog id="dv"><div class="dl" id="dvc"></div></dialog>
+<dialog id="df"><form class="dl" id="pf" method="dialog">
+  <div class="dtop"><h3 id="pft">Agregar proyecto</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div class="row"><label>Nombre<input id="f-nombre" required maxlength="60"></label>
+  <label>Tipo<select id="f-tipo"><option value="app">App</option><option value="web">Página web</option></select></label></div>
+  <div class="row"><label>Estado<input id="f-estado" maxlength="60" placeholder="Por ejemplo: Publicada"></label>
+  <label>Color del proyecto<input id="f-color" type="color" value="#e8251a" style="min-height:46px;padding:4px"></label></div>
+  <label>Resumen<span class="hint">Una o dos líneas que se ven en la tarjeta.</span><textarea id="f-resumen" rows="2" maxlength="220" required></textarea></label>
+  <label>Descripción completa<textarea id="f-detalle" rows="4"></textarea></label>
+  <label>Funciones<span class="hint">Una por línea.</span><textarea id="f-funciones" rows="4"></textarea></label>
+  <div class="row"><label>Tecnologías<span class="hint">Separadas por coma.</span><input id="f-tec"></label>
+  <label>Enlace<span class="hint">Debe empezar con https://</span><input id="f-enlace" type="url" placeholder="https://"></label></div>
+  <label>Imagen o captura<span class="hint">Opcional. Se achica automáticamente.</span><input id="f-img" type="file" accept="image/png,image/jpeg,image/webp"></label>
+  <div class="acts" style="margin-top:0"><button class="pri" type="submit">Guardar proyecto</button><button type="button" data-close>Cancelar</button><button type="button" id="rmImg" hidden>Quitar imagen</button></div>
+</form></dialog>
+<dialog id="dc"><form class="dl" id="cf" method="dialog">
+  <div class="dtop"><h3>Datos de contacto</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <label>Correo<input id="c-email" type="email"></label>
+  <label>WhatsApp o teléfono<input id="c-tel" type="tel"></label>
+  <label>Ciudad<input id="c-ciudad"></label>
+  <div class="acts" style="margin-top:0"><button class="pri" type="submit">Guardar</button><button type="button" data-close>Cancelar</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script id="data" type="application/json">{"contacto":{"email":"agus.c.o.arg@gmail.com","tel":"","ciudad":""},"proyectos":[{"id":"contigo","nombre":"CONTIGO","tipo":"app","estado":"Prueba cerrada en Google Play","color":"#e8251a","resumen":"App Android para personas con discapacidad, sus familias y los profesionales que las acompañan, con LU, una asistente que habla y escucha.","detalle":"CONTIGO acompaña la vida diaria: rutina del día, medicamentos, turnos médicos, emergencias y ayuda para calmarse. Tiene 32 pantallas y cada persona elige las secciones que quiere usar. Los datos quedan en el celular y la copia en la nube es opcional. Incluye una cuenta profesional para terapeutas, médicos y acompañantes.","funciones":["Hablar con LU por chat o por voz","Emergencia: llamar, avisar a contactos y compartir ubicación","Modo calma: respiración guiada y plan de apoyo","Mi día: rutina paso a paso y modo guiado","Medicamentos con horarios y avisos","Turnos médicos, terapias y registro de salud","Modo cuidador y cuenta profesional"],"tec":["Android SDK 36","HTML, CSS y JavaScript","Gradle","Cloudflare Workers para la IA de LU"],"enlace":"","img":"img/CONTIGO_01_conoce_contigo.jpg","videos":true,"version":"231.0"}]}</script>
+<script>
+{
+const VIDS=[["01_conoce_contigo","Conocé CONTIGO",44.7],["02_lu_asistente","LU, la asistente que escucha y habla",50.7],["03_medicamentos","Medicamentos: avisos a horario",34],["04_turnos_medicos","Turnos médicos siempre actualizados",41.3],["05_emergencias","Emergencias: SOS y datos médicos en QR",33.8],["06_modo_calma","Modo calma",29.8],["07_mi_dia","Mi día",32.4],["08_familia_cuidadores","Familia y cuidadores",38.8],["09_accesibilidad","Hecha para que todos puedan",31.2],["10_terapias","Terapias: días, horarios y avisos",25.7],["11_salud_especial","Salud especial y equipos médicos",25.2],["12_facturas_servicios","Facturas y servicios",37.3],["13_compras_y_salidas","Compras y salidas",25.3],["14_recetas_y_comidas","Recetas paso a paso",17.7],["15_limpieza_y_lavarropas","Limpieza y lavarropas",22.6],["16_higiene_personal","Higiene personal",27],["17_ropa","Ropa: qué me pongo hoy",23],["18_mascotas","Mascotas",17.8],["19_gps_y_como_llegar","GPS y cómo llegar",21.1],["20_reparar_o_instalar","Reparar o instalar",29.2],["21_temporizador","Temporizador visual",14],["22_gustos_y_momentos","Mis gustos y momentos",28],["23_cuenta_profesional","Cuenta profesional",30.5],["24_crear_cuenta_personal","Cómo crear tu cuenta",35.9],["25_crear_cuenta_profesional","Crear una cuenta profesional",23.5]];
+let state;
+try{state=JSON.parse(document.getElementById('data').textContent)}catch(e){state={contacto:{},proyectos:[]}}
+state.contacto=state.contacto||{};state.proyectos=state.proyectos||[];
+let filtro='todos',editId=null,newImg=null,dirty=false;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>/^https:\/\//i.test(u||'');
+const okImg=u=>/^data:image\/(png|jpeg|webp);base64,/.test(u||'')||/^img\/[\w.-]+\.(jpg|png)$/.test(u||'');
+const okCol=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#e8251a';
+const tipoTxt=t=>t==='web'?'Página web':'App';
+const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+$('#yr').textContent=new Date().getFullYear();
+
+$('#rail').innerHTML=VIDS.map((v,i)=>`<button class="vid" type="button" data-v="${i}"><span class="pv"><img src="img/CONTIGO_${v[0]}.jpg" alt="" loading="lazy" width="480" height="854"><span class="dur">${mmss(v[2])}</span><span class="play"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6Z" fill="#fff"/></svg></span></span><span class="t">${esc(v[1])}</span></button>`).join('');
+const rail=$('#rail');
+const step=d=>rail.scrollBy({left:d*rail.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+function playVid(i){const v=VIDS[i],vp=$('#vp');$('#vt').textContent=v[1];vp.src='videos/CONTIGO_'+v[0]+'.mp4';vp.poster='img/CONTIGO_'+v[0]+'.jpg';$('#dvid').showModal();vp.play().catch(()=>{})}
+$('#dvid').addEventListener('close',()=>{const vp=$('#vp');vp.pause();vp.removeAttribute('src');vp.load()});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){const h=$('#heroVid');h.removeAttribute('autoplay');h.pause();h.controls=true}
+
+function mock(p){
+  const c=okCol(p.color),ini=esc((p.nombre||'?').slice(0,2).toUpperCase());
+  if(p.tipo==='web') return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#1b1f23"/><path d="M200 0h70L190 200h-70Z" fill="#23282d"/><rect x="40" y="30" width="240" height="150" rx="8" fill="#f3f5f7"/><rect x="40" y="30" width="240" height="22" rx="8" fill="#2c3238"/><rect x="40" y="44" width="240" height="8" fill="#2c3238"/><circle cx="54" cy="41" r="4" fill="${c}"/><rect x="58" y="68" width="110" height="12" rx="3" fill="#111317"/><rect x="58" y="88" width="150" height="7" rx="3" fill="#a7b0b9"/><rect x="58" y="102" width="120" height="7" rx="3" fill="#a7b0b9"/><rect x="58" y="120" width="64" height="20" rx="4" fill="${c}"/><rect x="196" y="68" width="66" height="72" rx="6" fill="${c}" opacity=".35"/></svg>`;
+  return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#1b1f23"/><path d="M200 0h70L190 200h-70Z" fill="#23282d"/><rect x="118" y="16" width="88" height="176" rx="16" fill="#0a0b0d" stroke="#3a4148"/><rect x="124" y="24" width="76" height="160" rx="11" fill="#f3f5f7"/><rect x="124" y="36" width="76" height="34" fill="${c}"/><text x="162" y="59" text-anchor="middle" font-family="Saira,sans-serif" font-weight="700" font-size="15" fill="#fff">${ini}</text><rect x="132" y="80" width="50" height="14" rx="5" fill="#d5dbe0"/><rect x="142" y="100" width="50" height="14" rx="5" fill="${c}" opacity=".6"/><rect x="132" y="120" width="42" height="14" rx="5" fill="#d5dbe0"/><rect x="132" y="158" width="60" height="16" rx="8" fill="#111317"/></svg>`;
+}
+function thumb(p){return `<div class="thumb">${okImg(p.img)?`<img src="${esc(p.img)}" alt="Imagen de ${esc(p.nombre)}"${p.img.startsWith('img/')?' class="tall"':''}>`:mock(p)}</div>`}
+
+function render(){
+  const q=$('#q').value.trim().toLowerCase();
+  const items=state.proyectos.filter(p=>(filtro==='todos'||p.tipo===filtro)&&(!q||[p.nombre,p.resumen,(p.tec||[]).join(' ')].join(' ').toLowerCase().includes(q)));
+  $('#list').innerHTML=items.length?items.map(p=>`<article class="card">${thumb(p)}<div class="cb"><div class="meta"><span class="tag">${tipoTxt(p.tipo)}</span>${p.estado?`<span>${esc(p.estado)}</span>`:''}</div><h3>${esc(p.nombre)}</h3><p>${esc(p.resumen)}</p><div class="acts"><button class="pri" type="button" data-ver="${esc(p.id)}">Revisar el proyecto</button><button class="admin-only" type="button" data-ed="${esc(p.id)}">Editar</button></div></div></article>`).join('')
+    :`<div class="empty">${state.proyectos.length?'Ningún proyecto coincide con la búsqueda.':'Todavía no hay proyectos cargados.'}</div>`;
+  const c=state.contacto;
+  const rows=[['Correo',c.email],['WhatsApp',c.tel],['Ciudad',c.ciudad]].filter(r=>r[1]);
+  $('#cl').innerHTML=c.email?`<span>Escribinos a</span><a class="addr" href="mailto:${esc(c.email)}">${esc(c.email)}</a>${rows.filter(r=>r[0]!=='Correo').map(r=>`<span>${r[0]}: <b style="color:#fff">${esc(r[1])}</b></span>`).join('')}`
+    :`<span>Cargá el correo de la empresa con «Editar contacto».</span>`;
+  $('#mailActs').innerHTML=c.email?`<a class="btn pri" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Consulta para AGUS C.O.')}">Enviar un correo</a><button class="ghost" type="button" id="copyMail">Copiar dirección</button>`:'';
+}
+
+function ver(id){
+  const p=state.proyectos.find(x=>x.id===id);if(!p)return;
+  const fun=(p.funciones||[]).filter(Boolean),tec=(p.tec||[]).filter(Boolean);
+  $('#dvc').innerHTML=`<div class="dtop"><div><div class="meta"><span class="tag">${tipoTxt(p.tipo)}</span>${p.estado?`<span>${esc(p.estado)}</span>`:''}${p.version?`<span>Versión ${esc(p.version)}</span>`:''}</div><h2 style="margin-top:8px">${esc(p.nombre)}</h2></div><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>${thumb(p)}<p style="font-size:17px">${esc(p.resumen)}</p>${p.detalle?`<p>${esc(p.detalle)}</p>`:''}${fun.length?`<h4>Funciones</h4><ul>${fun.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}${tec.length?`<h4>Cómo está hecho</h4><div class="chips">${tec.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}<div class="acts" style="margin-top:4px">${p.videos?`<button class="pri" type="button" data-go="videos">Ver los videos</button>`:''}${okUrl(p.enlace)?`<a class="btn ${p.videos?'':'pri'}" href="${esc(p.enlace)}" target="_blank" rel="noopener">Abrir ${p.tipo==='web'?'la página':'la app'}</a>`:`<span class="hint" style="align-self:center">${p.tipo==='web'?'La página':'La app'} todavía no tiene un enlace público.</span>`}<button class="admin-only" type="button" data-ed="${esc(p.id)}">Editar</button><button class="admin-only" type="button" data-rm="${esc(p.id)}">Borrar</button></div><p class="hint" id="rmq" hidden></p>`;
+  $('#dv').showModal();
+}
+
+function abrirForm(id){
+  editId=id||null;newImg=null;const p=state.proyectos.find(x=>x.id===id)||{tipo:'app',color:'#e8251a'};
+  $('#pft').textContent=id?'Editar proyecto':'Agregar proyecto';
+  for(const k of ['nombre','estado','resumen','detalle','enlace'])$('#f-'+k).value=p[k]||'';
+  $('#f-tipo').value=p.tipo==='web'?'web':'app';$('#f-color').value=okCol(p.color);
+  $('#f-funciones').value=(p.funciones||[]).join('\n');$('#f-tec').value=(p.tec||[]).join(', ');$('#f-img').value='';
+  $('#rmImg').hidden=!okImg(p.img);
+  if($('#dv').open)$('#dv').close();$('#df').showModal();
+}
+
+function achicar(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,900/im.width),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);res(cv.toDataURL('image/jpeg',.8))};im.onerror=()=>rej(new Error('img'));im.src=u})}
+
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3500)}
+
+const BORRADOR='agusco-borrador';
+function guardar(msg){
+  render();dirty=true;
+  try{localStorage.setItem(BORRADOR,JSON.stringify(state))}catch(x){}
+  $('#admMsg').textContent='Hay cambios sin publicar. Descargá «proyectos.json» y reemplazalo en el sitio.';
+  toast(msg+' Falta descargar proyectos.json.');
+}
+function descargar(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='proyectos.json';document.body.append(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  toast('Listo. Subí este archivo al sitio en lugar del anterior.');
+}
+function modoAdmin(){
+  const on=location.hash==='#admin';document.body.classList.toggle('admin',on);
+  if(on){try{const b=localStorage.getItem(BORRADOR);if(b&&!dirty){state=JSON.parse(b);dirty=true;render();$('#admMsg').textContent='Recuperé tus cambios sin publicar de la última vez.'}}catch(x){}}
+}
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button,a');if(!b)return;
+  if(b.dataset.v!==undefined)playVid(+b.dataset.v);
+  else if(b.dataset.f){filtro=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}
+  else if(b.dataset.ver)ver(b.dataset.ver);
+  else if(b.dataset.go){$('#dv').close();document.getElementById(b.dataset.go).scrollIntoView()}
+  else if(b.dataset.ed!==undefined)abrirForm(b.dataset.ed);
+  else if(b.dataset.rm){const q=$('#rmq');if(q.hidden){q.hidden=false;q.textContent='¿Seguro? Tocá «Borrar» otra vez para confirmar.';return}
+    state.proyectos=state.proyectos.filter(p=>p.id!==b.dataset.rm);$('#dv').close();guardar('Proyecto borrado.')}
+  else if(b.id==='copyMail'){try{await navigator.clipboard.writeText(state.contacto.email);toast('Dirección copiada.')}catch(x){toast('Copiala a mano: '+state.contacto.email)}}
+  else if(b.hasAttribute('data-close'))b.closest('dialog').close();
+});
+$('#q').addEventListener('input',render);
+$('#exitAdm').addEventListener('click',()=>{history.replaceState(null,'',location.pathname);document.body.classList.remove('admin')});
+$('#dlBtn').addEventListener('click',descargar);
+addEventListener('hashchange',modoAdmin);
+addEventListener('beforeunload',e=>{if(dirty&&document.body.classList.contains('admin')){e.preventDefault();e.returnValue=''}});
+$('#addBtn').addEventListener('click',()=>abrirForm(null));
+$('#rmImg').addEventListener('click',()=>{newImg='';$('#rmImg').hidden=true;toast('La imagen se quita al guardar.')});
+$('#ctBtn').addEventListener('click',()=>{for(const k of ['email','tel','ciudad'])$('#c-'+k).value=state.contacto[k]||'';$('#dc').showModal()});
+$('#cf').addEventListener('submit',e=>{e.preventDefault();for(const k of ['email','tel','ciudad'])state.contacto[k]=$('#c-'+k).value.trim();$('#dc').close();guardar('Contacto guardado.')});
+$('#pf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const enlace=$('#f-enlace').value.trim();if(enlace&&!okUrl(enlace)){toast('El enlace tiene que empezar con https://');return}
+  const f=$('#f-img').files[0];let img=newImg;
+  if(f){try{img=await achicar(f)}catch(x){toast('No se pudo leer la imagen.');return}}
+  const old=state.proyectos.find(p=>p.id===editId);
+  const p={...(old||{}),nombre:$('#f-nombre').value.trim(),tipo:$('#f-tipo').value,estado:$('#f-estado').value.trim(),color:$('#f-color').value,resumen:$('#f-resumen').value.trim(),detalle:$('#f-detalle').value.trim(),funciones:$('#f-funciones').value.split('\n').map(s=>s.trim()).filter(Boolean),tec:$('#f-tec').value.split(',').map(s=>s.trim()).filter(Boolean),enlace};
+  if(img!==null)p.img=img;
+  if(old)Object.assign(old,p);else{p.id='p'+Date.now().toString(36);p.img=p.img||'';state.proyectos.push(p)}
+  $('#df').close();guardar(old?'Proyecto actualizado.':'Proyecto agregado.');
+});
+render();
+fetch('proyectos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
+  if(!dirty&&d&&Array.isArray(d.proyectos)){state={contacto:d.contacto||{},proyectos:d.proyectos};render()}
+}).catch(()=>{}).finally(modoAdmin);
+}
+</script>
+</body>
+</html>

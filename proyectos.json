@@ -1,0 +1,37 @@
+{
+  "contacto": {
+    "email": "agus.c.o.arg@gmail.com",
+    "tel": "",
+    "ciudad": ""
+  },
+  "proyectos": [
+    {
+      "id": "contigo",
+      "nombre": "CONTIGO",
+      "tipo": "app",
+      "estado": "Prueba cerrada en Google Play",
+      "color": "#e8251a",
+      "resumen": "App Android para personas con discapacidad, sus familias y los profesionales que las acompañan, con LU, una asistente que habla y escucha.",
+      "detalle": "CONTIGO acompaña la vida diaria: rutina del día, medicamentos, turnos médicos, emergencias y ayuda para calmarse. Tiene 32 pantallas y cada persona elige las secciones que quiere usar. Los datos quedan en el celular y la copia en la nube es opcional. Incluye una cuenta profesional para terapeutas, médicos y acompañantes.",
+      "funciones": [
+        "Hablar con LU por chat o por voz",
+        "Emergencia: llamar, avisar a contactos y compartir ubicación",
+        "Modo calma: respiración guiada y plan de apoyo",
+        "Mi día: rutina paso a paso y modo guiado",
+        "Medicamentos con horarios y avisos",
+        "Turnos médicos, terapias y registro de salud",
+        "Modo cuidador y cuenta profesional"
+      ],
+      "tec": [
+        "Android SDK 36",
+        "HTML, CSS y JavaScript",
+        "Gradle",
+        "Cloudflare Workers para la IA de LU"
+      ],
+      "enlace": "",
+      "img": "img/CONTIGO_01_conoce_contigo.jpg",
+      "videos": true,
+      "version": "231.0"
+    }
+  ]
+}
