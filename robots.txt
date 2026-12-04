@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /COMO_PUBLICAR.md
+
+Sitemap: https://agus-co.pages.dev/sitemap.xml
