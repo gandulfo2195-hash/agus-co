@@ -19,6 +19,8 @@ AGUS-CO-sitio/
 3. Andá a **Settings → Pages**. En «Branch» elegí `main` y la carpeta `/ (root)`, y tocá **Save**.
 4. En uno o dos minutos el sitio queda en `https://TU-USUARIO.github.io/agus-co/`.
 
+> **Dirección principal hoy: https://agus-co.pages.dev** (Cloudflare Pages, gratis). Después de cambiar algo (por ejemplo `proyectos.json`), ejecutá `publicar.ps1` de esta carpeta para actualizarla. La copia de GitHub Pages sigue funcionando como respaldo.
+
 ## Dirección propia (por ejemplo agusco.com.ar)
 
 1. Registrá el dominio. Los `.com.ar` se registran en https://nic.ar con tu CUIT/CUIL; los `.com` en cualquier registrador.
