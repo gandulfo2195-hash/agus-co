@@ -21,9 +21,10 @@
 <meta property="og:locale" content="es_AR">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://agus-co.pages.dev/#empresa","name":"AGUS C.O.","alternateName":["AGUS CO","Agus C.O."],"url":"https://agus-co.pages.dev/","logo":"https://agus-co.pages.dev/img/favicon.png","image":"https://agus-co.pages.dev/img/compartir.jpg","email":"agus.c.o.arg@gmail.com","description":"Empresa de desarrollo de apps y páginas web. Diseña, programa y publica aplicaciones móviles y sitios web, y produce los videos y textos para darlos a conocer. Creadora de CONTIGO.","areaServed":"AR","knowsAbout":["Desarrollo de aplicaciones Android","Desarrollo de páginas web","Accesibilidad digital","Asistentes de voz","Videos tutoriales"]},
+{"@type":"Organization","@id":"https://agus-co.pages.dev/#empresa","name":"AGUS C.O.","alternateName":["AGUS CO","Agus C.O."],"url":"https://agus-co.pages.dev/","logo":"https://agus-co.pages.dev/img/favicon.png","image":"https://agus-co.pages.dev/img/compartir.jpg","email":"agus.c.o.arg@gmail.com","description":"Empresa de desarrollo de apps y páginas web. Diseña, programa y publica aplicaciones móviles y sitios web, y produce los videos y textos para darlos a conocer. Creadora de CONTIGO.","areaServed":"AR","founder":{"@id":"https://agus-co.pages.dev/#franco"},"knowsAbout":["Desarrollo de aplicaciones Android","Desarrollo de páginas web","Accesibilidad digital","Asistentes de voz","Videos tutoriales"]},
 {"@type":"WebSite","@id":"https://agus-co.pages.dev/#sitio","url":"https://agus-co.pages.dev/","name":"AGUS C.O.","inLanguage":"es-AR","publisher":{"@id":"https://agus-co.pages.dev/#empresa"}},
-{"@type":"MobileApplication","name":"CONTIGO","operatingSystem":"Android","applicationCategory":"LifestyleApplication","description":"App para personas con discapacidad, sus familias y los profesionales que las acompañan, con LU, una asistente que habla y escucha.","inLanguage":"es","author":{"@id":"https://agus-co.pages.dev/#empresa"},"publisher":{"@id":"https://agus-co.pages.dev/#empresa"}}
+{"@type":"Person","@id":"https://agus-co.pages.dev/#franco","name":"Franco Gandulfo","jobTitle":"Director general","image":"https://agus-co.pages.dev/img/franco-gandulfo.jpg","worksFor":{"@id":"https://agus-co.pages.dev/#empresa"},"url":"https://agus-co.pages.dev/#nosotros"},
+{"@type":"MobileApplication","name":"CONTIGO","operatingSystem":"Android","applicationCategory":"LifestyleApplication","description":"App para personas con discapacidad, sus familias y los profesionales que las acompañan, con LU, una asistente que habla y escucha.","inLanguage":"es","author":{"@id":"https://agus-co.pages.dev/#franco"},"publisher":{"@id":"https://agus-co.pages.dev/#empresa"}}
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -144,6 +145,13 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
 .hint{font-weight:400;font-size:13px;color:var(--soft)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;z-index:20;max-width:calc(100vw - 32px);opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+.dir{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center}
+.foto{margin:0;position:relative}
+.foto::after{content:"";position:absolute;left:-14px;bottom:-14px;width:45%;height:8px;background:var(--red);transform:skewX(-30deg)}
+.foto img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;filter:grayscale(.15)}
+.cargo{font:600 18px Saira,sans-serif;color:var(--red);margin-top:10px}
+.dir p:not(.cargo){color:var(--soft);margin-top:14px;max-width:40em;font-size:17px}
+@media(max-width:700px){.dir{grid-template-columns:minmax(0,1fr)}.foto{max-width:320px}}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.cols>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hero .in,.contact .in{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}form .row{grid-template-columns:minmax(0,1fr)}.tools input{width:100%}.phone{width:min(250px,80%);margin-bottom:36px}}
 @media(max-width:480px){.steps,.figs{grid-template-columns:minmax(0,1fr)}.figs{gap:10px}}
@@ -156,6 +164,7 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
   <a class="l" href="#videos">CONTIGO en video</a>
   <a class="l" href="#proyectos">Proyectos</a>
   <a class="l" href="#servicios">Servicios</a>
+  <a class="l" href="#nosotros">Quiénes somos</a>
   <a class="l" href="#contacto">Contacto</a>
 </div></nav>
 <div class="admin-bar" style="display:none"><span id="admMsg">Modo administrar: los cambios se ven solo en esta computadora hasta que descargues y subas «proyectos.json».</span>
@@ -226,6 +235,17 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
     <div><b>Diseño</b><p>Definimos pantallas y recorridos antes de escribir código, con accesibilidad desde el inicio.</p></div>
     <div><b>Desarrollo y pruebas</b><p>Programamos por versiones que podés probar, con pruebas automáticas en cada entrega.</p></div>
     <div><b>Lanzamiento</b><p>Publicamos en Google Play o en internet, producimos el material de difusión y seguimos con mejoras.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="nosotros"><div class="in dir">
+  <figure class="foto"><img src="img/franco-gandulfo.jpg" alt="Franco Gandulfo, director general de AGUS C.O." width="600" height="600" loading="lazy"></figure>
+  <div>
+    <div class="kick">Quiénes somos</div>
+    <h2>Franco Gandulfo</h2>
+    <p class="cargo">Director general de AGUS C.O. · Creador de la app CONTIGO</p>
+    <p>Franco creó AGUS C.O. como una empresa de comunicaciones. Con el desarrollo de CONTIGO, la app para personas con discapacidad, sus familias y los profesionales que las acompañan, la llevó al desarrollo de apps y páginas web.</p>
+    <div class="acts"><a class="btn pri" href="#videos">Ver CONTIGO en video</a><a class="btn" href="#contacto">Escribirle</a></div>
   </div>
 </div></section>
 
