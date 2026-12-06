@@ -120,6 +120,19 @@ input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var
 .mail{background:#1b1f23;border:1px solid #2c3238;border-radius:12px;padding:26px;display:grid;gap:16px}
 .mail .addr{font:600 clamp(18px,2.4vw,26px) Saira,sans-serif;overflow-wrap:anywhere;color:#fff;text-decoration:none}
 .cl{display:grid;gap:6px;color:#c3cad1}
+.contact .in{align-items:start}
+.contact .mail{margin-top:28px}
+.qf{background:#1b1f23;border:1px solid #2c3238;border-radius:12px;padding:clamp(20px,3vw,30px);display:grid;gap:16px}
+.qf h3{color:#fff}
+.qf label{color:#e3e7eb}
+.qf .hint{color:#a7b0b9}
+.qf input,.qf select,.qf textarea{background:#111317;color:#f3f5f7;border-color:#3a4148;min-height:46px}
+.qf input::placeholder,.qf textarea::placeholder{color:#7d8791}
+.qf textarea{resize:vertical;min-height:120px}
+.qf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.qf .acts{margin-top:0;align-items:center}
+.qf .st{font-size:15px;color:#c3cad1}
+.qf .st.ok{color:#7ee2a0}.qf .st.err{color:#ff9a92}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#a7b0b9;border-top:1px solid #262b31}
 footer img{height:28px;width:auto}
 footer button{min-height:44px;border:0;padding:0;font-weight:500;color:#a7b0b9;text-decoration:underline}
@@ -250,11 +263,21 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
 </div></section>
 
 <section class="band dk contact" id="contacto"><div class="in">
-  <div><div class="kick">Contacto</div><h2>¿Tenés un proyecto en mente?</h2><p>Contanos tu idea para una app o una página web y te respondemos con una propuesta.</p></div>
-  <div class="mail">
-    <div class="cl" id="cl"></div>
-    <div class="acts" style="margin-top:0" id="mailActs"></div>
+  <div><div class="kick">Contacto</div><h2>¿Tenés un proyecto en mente?</h2><p>Contanos tu idea para una app o una página web y te respondemos con una propuesta.</p>
+    <div class="mail">
+      <div class="cl" id="cl"></div>
+      <div class="acts" style="margin-top:0" id="mailActs"></div>
+    </div>
   </div>
+  <form class="qf" id="qf" novalidate>
+    <h3>Pedí tu presupuesto</h3>
+    <div class="row"><label>Nombre<input id="q-nombre" name="name" autocomplete="name" required maxlength="80"></label>
+    <label>Correo<input id="q-email" name="email" type="email" autocomplete="email" required maxlength="120"></label></div>
+    <label>¿Qué necesitás?<select id="q-tipo" name="tipo"><option>Una app</option><option>Una página web</option><option>Videos y contenido</option><option>Otra cosa</option></select></label>
+    <label>Contanos tu idea<span class="hint">Qué querés hacer, para quién y si tenés una fecha en mente.</span><textarea id="q-msg" name="message" required maxlength="3000"></textarea></label>
+    <label class="hp" aria-hidden="true">No completar<input type="checkbox" name="botcheck" id="q-bot" tabindex="-1" autocomplete="off"></label>
+    <div class="acts"><button class="pri" type="submit" id="q-send">Enviar consulta</button><span class="st" id="q-st" role="status" aria-live="polite"></span></div>
+  </form>
 </div></section>
 
 <footer class="band dk" style="padding-block:24px"><img src="img/logo-light.png" alt="AGUS C.O." width="734" height="220"><span>© <span id="yr"></span> AGUS C.O. · Desarrollo de apps y páginas web</span><a href="mailto:agus.c.o.arg@gmail.com">agus.c.o.arg@gmail.com</a></footer>
@@ -399,6 +422,32 @@ $('#pf').addEventListener('submit',async e=>{
   if(img!==null)p.img=img;
   if(old)Object.assign(old,p);else{p.id='p'+Date.now().toString(36);p.img=p.img||'';state.proyectos.push(p)}
   $('#df').close();guardar(old?'Proyecto actualizado.':'Proyecto agregado.');
+});
+// Formulario de presupuesto. Con FORM_KEY (clave de web3forms.com) las consultas llegan al correo de la empresa.
+// Sin clave, abre el programa de correo del visitante con el mensaje ya escrito.
+const FORM_KEY='77949cca-4933-4e20-bc14-c2f8cc2dafcf';
+$('#qf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const st=$('#q-st'),btn=$('#q-send');
+  const d={nombre:$('#q-nombre').value.trim(),email:$('#q-email').value.trim(),tipo:$('#q-tipo').value,msg:$('#q-msg').value.trim()};
+  st.className='st';
+  if(!d.nombre||!d.msg||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){st.classList.add('err');st.textContent='Completá tu nombre, un correo válido y tu idea.';return}
+  if($('#q-bot').checked)return;
+  const asunto='Presupuesto: '+d.tipo+' — '+d.nombre;
+  if(!FORM_KEY){
+    const dest=state.contacto.email||'agus.c.o.arg@gmail.com';
+    location.href=`mailto:${dest}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(`Nombre: ${d.nombre}\nCorreo: ${d.email}\nNecesito: ${d.tipo}\n\n${d.msg}`)}`;
+    st.textContent='Se abrió tu correo con el mensaje listo para enviar.';return;
+  }
+  btn.disabled=true;st.textContent='Enviando…';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:FORM_KEY,subject:asunto,from_name:'Sitio web AGUS C.O.',replyto:d.email,Nombre:d.nombre,Correo:d.email,Necesita:d.tipo,Mensaje:d.msg,botcheck:false})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.success)throw new Error(j.message||r.status);
+    $('#qf').reset();st.classList.add('ok');st.textContent='¡Gracias! Recibimos tu consulta y te respondemos a la brevedad.';
+  }catch(x){st.classList.add('err');st.textContent='No se pudo enviar. Probá de nuevo o escribinos a '+(state.contacto.email||'agus.c.o.arg@gmail.com')+'.'}
+  finally{btn.disabled=false}
 });
 render();
 fetch('proyectos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
