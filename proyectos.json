@@ -32,6 +32,31 @@
       "img": "img/CONTIGO_01_conoce_contigo.jpg",
       "videos": true,
       "version": "231.0"
+    },
+    {
+      "id": "lugares-para-todos",
+      "nombre": "Lugares Para Todos",
+      "tipo": "web",
+      "estado": "Publicada · etapa 1",
+      "color": "#123a6b",
+      "resumen": "Página web para encontrar lugares accesibles en toda la Argentina: comida, cines, shoppings, paseos y destinos para viajar, para personas con discapacidad y sus familias.",
+      "detalle": "Lugares Para Todos muestra más de 80.000 lugares de todo el país en un mapa, con información de accesibilidad para cada discapacidad. Tiene un modo para salir cerca y otro para vacaciones y viajes, y un registro donde hoteles, agencias y comercios cuentan para qué discapacidades y edades están preparados. Es un proyecto de AGUS C.O., relacionado con la app CONTIGO.",
+      "funciones": [
+        "Buscar en cualquier ciudad o barrio, o con la ubicación del celular",
+        "Modo «Salir cerca» y modo «Vacaciones y viajes»",
+        "Filtro por tipo de discapacidad y para familias",
+        "Mapa con colores según la accesibilidad de cada lugar",
+        "Ficha de cada lugar con horarios y cómo llegar",
+        "Registro de lugares y empresas accesibles"
+      ],
+      "tec": [
+        "HTML, CSS y JavaScript",
+        "MapLibre y OpenFreeMap",
+        "Datos de OpenStreetMap",
+        "Cloudflare Pages"
+      ],
+      "enlace": "https://lugaresparatodos.pages.dev",
+      "img": "img/lugares-para-todos.png"
     }
   ]
 }
