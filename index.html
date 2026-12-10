@@ -58,8 +58,19 @@ nav{position:sticky;top:0;z-index:5;border-bottom:1px solid #262b31}
 nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:12px max(5vw,16px)}
 .logo{margin-right:auto;display:block}
 .logo img{height:38px;width:auto}
-nav a.l{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;opacity:.85}
-nav a.l:hover{opacity:1;color:#fff}
+nav .l{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;opacity:.85;color:inherit}
+nav .l:hover,nav .l[aria-expanded=true]{opacity:1;color:#fff}
+nav .links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px}
+nav button.l{border:0;min-height:0;background:none;font:500 15px Inter,sans-serif;gap:6px}
+.dd{position:relative}
+.dd-menu{display:none;position:absolute;top:calc(100% + 10px);left:-18px;width:310px;background:#181c21;border:1px solid #2c3238;border-radius:10px;padding:8px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}
+.dd-btn[aria-expanded=true]+.dd-menu{display:block}
+.dd-btn svg{transition:transform .2s}.dd-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.dd-menu a{display:block;text-decoration:none;padding:9px 12px;border-radius:6px;color:#f3f5f7}
+.dd-menu a:hover,.dd-menu a:focus-visible{background:#262b31}
+.dd-menu b{display:block;font-weight:600;font-size:15px}.dd-menu small{display:block;color:#a7b0b9;font-size:13px;line-height:1.35}
+.dd-k{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--red);padding:10px 12px 4px}
+.menu-btn{display:none;border-color:#3a4148;min-height:42px;padding:8px 14px;font-size:15px}
 .hero{position:relative;overflow:hidden}
 .speed{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .in{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center}
@@ -89,6 +100,13 @@ nav a.l:hover{opacity:1;color:#fff}
 .dur{position:absolute;left:10px;bottom:12px;background:rgb(0 0 0/.7);color:#fff;font-size:13px;padding:2px 8px;border-radius:4px}
 .vid .t{display:block;margin-top:10px;font-size:15px;line-height:1.35;color:var(--ink)}
 .nav2{display:flex;gap:10px}
+.lpt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(40px,6vw,72px);padding-top:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
+.lpt p{color:var(--soft);margin-top:10px}
+.wide{position:relative;display:block;padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:16/9;min-height:0;background:var(--steel);box-shadow:0 20px 40px -20px rgba(0,0,0,.45)}
+.wide img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.wide:hover img{transform:scale(1.02)}
+.wide .play{position:absolute;left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.wide .dur{position:absolute;left:auto;right:12px;bottom:12px;background:rgba(0,0,0,.75);color:#fff;font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px}
+@media(max-width:900px){.lpt{grid-template-columns:minmax(0,1fr)}}
 .nav2 button{width:46px;padding:0;font-size:20px}
 .alt{background:var(--steel)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -158,6 +176,7 @@ dialog{border:0;border-radius:14px;padding:0;width:min(760px,calc(100vw - 24px))
 dialog::backdrop{background:rgb(5 6 8/.75)}
 #dvid{width:auto;background:#000;border-radius:18px}
 #dvid video{height:min(82dvh,760px);width:auto;max-width:calc(100vw - 24px);aspect-ratio:9/16;background:#000}
+#dvid.ancho video{height:auto;width:min(1100px,calc(100vw - 24px));max-height:80dvh;aspect-ratio:16/9}
 #dvid .vbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 16px;color:#fff;font-size:15px}
 .dl{padding:clamp(18px,3vw,32px);display:grid;gap:16px}
 .dtop{display:flex;justify-content:space-between;gap:12px;align-items:start}
@@ -179,20 +198,35 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
 .dir p:not(.cargo){color:var(--soft);margin-top:14px;max-width:40em;font-size:17px}
 @media(max-width:700px){.dir{grid-template-columns:minmax(0,1fr)}.foto{max-width:320px}}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.cols>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.hero .in,.contact .in{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}form .row{grid-template-columns:minmax(0,1fr)}.tools input{width:100%}.phone{width:min(250px,80%);margin-bottom:36px}}
+@media(max-width:760px){.hero .in,.contact .in{grid-template-columns:minmax(0,1fr)}.menu-btn{display:inline-flex}nav .links{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:6px 0 10px}nav.open .links{display:flex}nav .links>.l,nav .dd-btn{padding:12px 4px;border-top:1px solid #262b31;width:100%;justify-content:space-between;font-size:17px}.dd-menu{position:static;width:auto;border:0;box-shadow:none;background:#15191d;margin-bottom:6px}form .row{grid-template-columns:minmax(0,1fr)}.tools input{width:100%}.phone{width:min(250px,80%);margin-bottom:36px}}
 @media(max-width:480px){.steps,.figs{grid-template-columns:minmax(0,1fr)}.figs{gap:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vid img{transition:none}}
 </style>
 </head>
 <body>
-<nav class="dk"><div class="in">
+<nav class="dk" id="nav"><div class="in">
   <a class="logo" href="#inicio" aria-label="AGUS C.O., inicio"><img src="img/logo-light.png" alt="AGUS C.O." width="734" height="220"></a>
-  <a class="l" href="#videos">CONTIGO en video</a>
-  <a class="l" href="#proyectos">Proyectos</a>
-  <a class="l" href="#servicios">Servicios</a>
-  <a class="l" href="#planes">Planes</a>
-  <a class="l" href="#nosotros">Quiénes somos</a>
-  <a class="l" href="#contacto">Contacto</a>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="navLinks"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menú</button>
+  <div class="links" id="navLinks">
+    <div class="dd">
+      <button class="l dd-btn" type="button" aria-expanded="false" aria-controls="ddProy">Proyectos<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <div class="dd-menu" id="ddProy">
+        <span class="dd-k">Qué hacemos</span>
+        <a href="#proyectos" data-pf="app"><b>Apps</b><small>Aplicaciones para Android y el navegador</small></a>
+        <a href="#proyectos" data-pf="web"><b>Páginas web</b><small>Sitios para empresas y proyectos</small></a>
+        <a href="#videos"><b>Videos y contenido</b><small>Videos que muestran cada proyecto</small></a>
+        <a href="#proyectos" data-pf="todos"><b>Ver todos los proyectos</b></a>
+        <span class="dd-k">Nuestros proyectos</span>
+        <a href="#proyectos" data-pv="contigo"><b>CONTIGO</b><small>App para personas con discapacidad</small></a>
+        <a href="#proyectos" data-pv="lugares-para-todos"><b>Lugares Para Todos</b><small>Guía de lugares accesibles</small></a>
+      </div>
+    </div>
+    <a class="l" href="#videos">Videos</a>
+    <a class="l" href="#servicios">Servicios</a>
+    <a class="l" href="#planes">Planes</a>
+    <a class="l" href="#nosotros">Quiénes somos</a>
+    <a class="l" href="#contacto">Contacto</a>
+  </div>
 </div></nav>
 <div class="admin-bar" style="display:none"><span id="admMsg">Modo administrar: los cambios se ven solo en esta computadora hasta que descargues y subas «proyectos.json».</span>
   <button class="pri" id="addBtn" type="button">+ Agregar proyecto</button>
@@ -228,10 +262,15 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
 
 <section class="band" id="videos"><div class="in">
   <div class="head">
-    <div><div class="kick">Proyecto destacado</div><h2>CONTIGO en video</h2><p>CONTIGO es nuestra app para personas con discapacidad, sus familias y los profesionales que las acompañan. Estos videos muestran cada función en menos de un minuto.</p><div class="acts" style="margin-top:16px"><a class="btn pri" href="https://contigo-web.pages.dev" target="_blank" rel="noopener">Usar CONTIGO en el navegador</a></div></div>
+    <div><div class="kick">Proyectos en video</div><h2>CONTIGO en video</h2><p>CONTIGO es nuestra app para personas con discapacidad, sus familias y los profesionales que las acompañan. Estos videos muestran cada función en menos de un minuto.</p><div class="acts" style="margin-top:16px"><a class="btn pri" href="https://contigo-web.pages.dev" target="_blank" rel="noopener">Usar CONTIGO en el navegador</a></div></div>
     <div class="nav2"><button type="button" id="prev" aria-label="Videos anteriores">‹</button><button type="button" id="next" aria-label="Videos siguientes">›</button></div>
   </div>
   <div class="rail" id="rail" tabindex="0" aria-label="Videos de CONTIGO"></div>
+  <div class="lpt" id="v-lugares">
+    <div><div class="kick">Página web</div><h2>Lugares Para Todos en video</h2><p>Lugares Para Todos es nuestra guía de lugares accesibles de toda la Argentina: hoteles, restaurantes, comercios, salud y paseos, con la accesibilidad de cada uno para cada discapacidad. El video muestra cómo se usa en poco más de un minuto.</p>
+    <div class="acts" style="margin-top:16px"><button class="pri" type="button" data-lv>Ver el video</button><a class="btn" href="https://lugaresparatodos.pages.dev" target="_blank" rel="noopener">Abrir Lugares Para Todos</a></div></div>
+    <button class="wide" type="button" data-lv aria-label="Reproducir el video de Lugares Para Todos"><img src="img/LUGARES_01_conoce_lugares_para_todos.jpg" alt="" loading="lazy" width="1280" height="720"><span class="dur">1:13</span><span class="play"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6Z" fill="#fff"/></svg></span></button>
+  </div>
 </div></section>
 
 <section class="band alt" id="proyectos"><div class="in">
@@ -332,7 +371,7 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
 </form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script id="data" type="application/json">{"contacto":{"email":"agus.c.o.arg@gmail.com","tel":"","ciudad":""},"proyectos":[{"id":"contigo","nombre":"CONTIGO","tipo":"app","estado":"Prueba cerrada en Google Play · Web abierta","color":"#e8251a","resumen":"App para Android y navegador, para personas con discapacidad, sus familias y los profesionales que las acompañan, con LU, una asistente que habla y escucha.","detalle":"CONTIGO acompaña la vida diaria: rutina del día, medicamentos, turnos médicos, emergencias y ayuda para calmarse. También se puede usar desde cualquier navegador, en la compu o el celular, sin instalar nada. Tiene 32 pantallas y cada persona elige las secciones que quiere usar. Los datos quedan en el celular y la copia en la nube es opcional. Incluye una cuenta profesional para terapeutas, médicos y acompañantes.","funciones":["Hablar con LU por chat o por voz","Emergencia: llamar, avisar a contactos y compartir ubicación","Modo calma: respiración guiada y plan de apoyo","Mi día: rutina paso a paso y modo guiado","Medicamentos con horarios y avisos","Turnos médicos, terapias y registro de salud","Modo cuidador y cuenta profesional"],"tec":["Android SDK 36","HTML, CSS y JavaScript","Gradle","Cloudflare Workers para la IA de LU","Cloudflare Pages para la versión web"],"enlace":"https://contigo-web.pages.dev","img":"img/CONTIGO_01_conoce_contigo.jpg","videos":true,"version":"231.0","enlaceTxt":"Usar CONTIGO en el navegador"},{"id":"lugares-para-todos","nombre":"Lugares Para Todos","tipo":"web","estado":"Publicada · etapa 1","color":"#123a6b","resumen":"Página web para encontrar lugares accesibles en toda la Argentina: comida, cines, shoppings, paseos y destinos para viajar, para personas con discapacidad y sus familias.","detalle":"Lugares Para Todos muestra más de 80.000 lugares de todo el país en un mapa, con información de accesibilidad para cada discapacidad. Tiene un modo para salir cerca y otro para vacaciones y viajes, y un registro donde hoteles, agencias y comercios cuentan para qué discapacidades y edades están preparados. Es un proyecto de AGUS C.O., relacionado con la app CONTIGO.","funciones":["Buscar en cualquier ciudad o barrio, o con la ubicación del celular","Modo «Salir cerca» y modo «Vacaciones y viajes»","Filtro por tipo de discapacidad y para familias","Mapa con colores según la accesibilidad de cada lugar","Ficha de cada lugar con horarios y cómo llegar","Registro de lugares y empresas accesibles"],"tec":["HTML, CSS y JavaScript","MapLibre y OpenFreeMap","Datos de OpenStreetMap","Cloudflare Pages"],"enlace":"https://lugaresparatodos.pages.dev","img":"img/lugares-para-todos.png"}]}</script>
+<script id="data" type="application/json">{"contacto":{"email":"agus.c.o.arg@gmail.com","tel":"","ciudad":""},"proyectos":[{"id":"contigo","nombre":"CONTIGO","tipo":"app","estado":"Prueba cerrada en Google Play · Web abierta","color":"#e8251a","resumen":"App para Android y navegador, para personas con discapacidad, sus familias y los profesionales que las acompañan, con LU, una asistente que habla y escucha.","detalle":"CONTIGO acompaña la vida diaria: rutina del día, medicamentos, turnos médicos, emergencias y ayuda para calmarse. También se puede usar desde cualquier navegador, en la compu o el celular, sin instalar nada. Tiene 32 pantallas y cada persona elige las secciones que quiere usar. Los datos quedan en el celular y la copia en la nube es opcional. Incluye una cuenta profesional para terapeutas, médicos y acompañantes.","funciones":["Hablar con LU por chat o por voz","Emergencia: llamar, avisar a contactos y compartir ubicación","Modo calma: respiración guiada y plan de apoyo","Mi día: rutina paso a paso y modo guiado","Medicamentos con horarios y avisos","Turnos médicos, terapias y registro de salud","Modo cuidador y cuenta profesional"],"tec":["Android SDK 36","HTML, CSS y JavaScript","Gradle","Cloudflare Workers para la IA de LU","Cloudflare Pages para la versión web"],"enlace":"https://contigo-web.pages.dev","img":"img/CONTIGO_01_conoce_contigo.jpg","videos":true,"version":"231.0","enlaceTxt":"Usar CONTIGO en el navegador"},{"id":"lugares-para-todos","nombre":"Lugares Para Todos","tipo":"web","estado":"Publicada · etapa 1","color":"#123a6b","resumen":"Página web para encontrar lugares accesibles en toda la Argentina: comida, cines, shoppings, paseos y destinos para viajar, para personas con discapacidad y sus familias.","detalle":"Lugares Para Todos muestra más de 80.000 lugares de todo el país en un mapa, con información de accesibilidad para cada discapacidad. Tiene un modo para salir cerca y otro para vacaciones y viajes, y un registro donde hoteles, agencias y comercios cuentan para qué discapacidades y edades están preparados. Es un proyecto de AGUS C.O., relacionado con la app CONTIGO.","funciones":["Buscar en cualquier ciudad o barrio, o con la ubicación del celular","Modo «Salir cerca» y modo «Vacaciones y viajes»","Filtro por tipo de discapacidad y para familias","Mapa con colores según la accesibilidad de cada lugar","Ficha de cada lugar con horarios y cómo llegar","Registro de lugares y empresas accesibles"],"tec":["HTML, CSS y JavaScript","MapLibre y OpenFreeMap","Datos de OpenStreetMap","Cloudflare Pages"],"enlace":"https://lugaresparatodos.pages.dev","img":"img/lugares-para-todos.png","video":"lugares"}]}</script>
 <script>
 {
 const VIDS=[["01_conoce_contigo","Conocé CONTIGO",44.7],["02_lu_asistente","LU, la asistente que escucha y habla",50.7],["03_medicamentos","Medicamentos: avisos a horario",34],["04_turnos_medicos","Turnos médicos siempre actualizados",41.3],["05_emergencias","Emergencias: SOS y datos médicos en QR",33.8],["06_modo_calma","Modo calma",29.8],["07_mi_dia","Mi día",32.4],["08_familia_cuidadores","Familia y cuidadores",38.8],["09_accesibilidad","Hecha para que todos puedan",31.2],["10_terapias","Terapias: días, horarios y avisos",25.7],["11_salud_especial","Salud especial y equipos médicos",25.2],["12_facturas_servicios","Facturas y servicios",37.3],["13_compras_y_salidas","Compras y salidas",25.3],["14_recetas_y_comidas","Recetas paso a paso",17.7],["15_limpieza_y_lavarropas","Limpieza y lavarropas",22.6],["16_higiene_personal","Higiene personal",27],["17_ropa","Ropa: qué me pongo hoy",23],["18_mascotas","Mascotas",17.8],["19_gps_y_como_llegar","GPS y cómo llegar",21.1],["20_reparar_o_instalar","Reparar o instalar",29.2],["21_temporizador","Temporizador visual",14],["22_gustos_y_momentos","Mis gustos y momentos",28],["23_cuenta_profesional","Cuenta profesional",30.5],["24_crear_cuenta_personal","Cómo crear tu cuenta",35.9],["25_crear_cuenta_profesional","Crear una cuenta profesional",23.5]];
@@ -354,7 +393,15 @@ const rail=$('#rail');
 const step=d=>rail.scrollBy({left:d*rail.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
-function playVid(i){const v=VIDS[i],vp=$('#vp');$('#vt').textContent=v[1];vp.src='videos/CONTIGO_'+v[0]+'.mp4';vp.poster='img/CONTIGO_'+v[0]+'.jpg';$('#dvid').showModal();vp.play().catch(()=>{})}
+function playSrc(t,src,poster,ancho){const vp=$('#vp');$('#vt').textContent=t;vp.src=src;vp.poster=poster;$('#dvid').classList.toggle('ancho',!!ancho);$('#dvid').showModal();vp.play().catch(()=>{})}
+function playVid(i){const v=VIDS[i];playSrc(v[1],'videos/CONTIGO_'+v[0]+'.mp4','img/CONTIGO_'+v[0]+'.jpg')}
+const playLugares=()=>playSrc('Conocé Lugares Para Todos','videos/LUGARES_01_conoce_lugares_para_todos.mp4','img/LUGARES_01_conoce_lugares_para_todos.jpg',true);
+const nav=$('#nav'),ddb=$('.dd-btn');
+const cerrarMenu=()=>{nav.classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');ddb.setAttribute('aria-expanded','false')};
+$('#menuBtn').addEventListener('click',()=>{const o=nav.classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)});
+ddb.addEventListener('click',()=>ddb.setAttribute('aria-expanded',ddb.getAttribute('aria-expanded')!=='true'));
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))ddb.setAttribute('aria-expanded','false');if(e.target.closest('#navLinks a'))cerrarMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ddb.getAttribute('aria-expanded')==='true'){ddb.setAttribute('aria-expanded','false');ddb.focus()}});
 $('#dvid').addEventListener('close',()=>{const vp=$('#vp');vp.pause();vp.removeAttribute('src');vp.load()});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){const h=$('#heroVid');h.removeAttribute('autoplay');h.pause();h.controls=true}
 
@@ -380,7 +427,7 @@ function render(){
 function ver(id){
   const p=state.proyectos.find(x=>x.id===id);if(!p)return;
   const fun=(p.funciones||[]).filter(Boolean),tec=(p.tec||[]).filter(Boolean);
-  $('#dvc').innerHTML=`<div class="dtop"><div><div class="meta"><span class="tag">${tipoTxt(p.tipo)}</span>${p.estado?`<span>${esc(p.estado)}</span>`:''}${p.version?`<span>Versión ${esc(p.version)}</span>`:''}</div><h2 style="margin-top:8px">${esc(p.nombre)}</h2></div><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>${thumb(p)}<p style="font-size:17px">${esc(p.resumen)}</p>${p.detalle?`<p>${esc(p.detalle)}</p>`:''}${fun.length?`<h4>Funciones</h4><ul>${fun.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}${tec.length?`<h4>Cómo está hecho</h4><div class="chips">${tec.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}<div class="acts" style="margin-top:4px">${p.videos?`<button class="${p.enlaceTxt?'':'pri'}" type="button" data-go="videos">Ver los videos</button>`:''}${okUrl(p.enlace)?`<a class="btn ${p.videos&&!p.enlaceTxt?'':'pri'}" href="${esc(p.enlace)}" target="_blank" rel="noopener">${p.enlaceTxt?esc(p.enlaceTxt):'Abrir '+(p.tipo==='web'?'la página':'la app')}</a>`:`<span class="hint" style="align-self:center">${p.tipo==='web'?'La página':'La app'} todavía no tiene un enlace público.</span>`}<button class="admin-only" type="button" data-ed="${esc(p.id)}">Editar</button><button class="admin-only" type="button" data-rm="${esc(p.id)}">Borrar</button></div><p class="hint" id="rmq" hidden></p>`;
+  $('#dvc').innerHTML=`<div class="dtop"><div><div class="meta"><span class="tag">${tipoTxt(p.tipo)}</span>${p.estado?`<span>${esc(p.estado)}</span>`:''}${p.version?`<span>Versión ${esc(p.version)}</span>`:''}</div><h2 style="margin-top:8px">${esc(p.nombre)}</h2></div><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>${thumb(p)}<p style="font-size:17px">${esc(p.resumen)}</p>${p.detalle?`<p>${esc(p.detalle)}</p>`:''}${fun.length?`<h4>Funciones</h4><ul>${fun.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}${tec.length?`<h4>Cómo está hecho</h4><div class="chips">${tec.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}<div class="acts" style="margin-top:4px">${p.video==='lugares'?`<button class="${p.enlaceTxt?'':'pri'}" type="button" data-lv>Ver el video</button>`:p.videos?`<button class="${p.enlaceTxt?'':'pri'}" type="button" data-go="videos">Ver los videos</button>`:''}${okUrl(p.enlace)?`<a class="btn ${p.videos&&!p.enlaceTxt?'':'pri'}" href="${esc(p.enlace)}" target="_blank" rel="noopener">${p.enlaceTxt?esc(p.enlaceTxt):'Abrir '+(p.tipo==='web'?'la página':'la app')}</a>`:`<span class="hint" style="align-self:center">${p.tipo==='web'?'La página':'La app'} todavía no tiene un enlace público.</span>`}<button class="admin-only" type="button" data-ed="${esc(p.id)}">Editar</button><button class="admin-only" type="button" data-rm="${esc(p.id)}">Borrar</button></div><p class="hint" id="rmq" hidden></p>`;
   $('#dv').showModal();
 }
 
@@ -419,6 +466,9 @@ function modoAdmin(){
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button,a');if(!b)return;
   if(b.dataset.v!==undefined)playVid(+b.dataset.v);
+  else if(b.dataset.lv!==undefined){if($('#dv').open)$('#dv').close();playLugares()}
+  else if(b.dataset.pf){filtro=b.dataset.pf;$('#q').value='';document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filtro));render()}
+  else if(b.dataset.pv){setTimeout(()=>ver(b.dataset.pv),350)}
   else if(b.dataset.f){filtro=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}
   else if(b.dataset.ver)ver(b.dataset.ver);
   else if(b.dataset.go){$('#dv').close();document.getElementById(b.dataset.go).scrollIntoView()}
