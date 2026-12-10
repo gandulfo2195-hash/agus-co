@@ -395,7 +395,7 @@ $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('c
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 function playSrc(t,src,poster,ancho){const vp=$('#vp');$('#vt').textContent=t;vp.src=src;vp.poster=poster;$('#dvid').classList.toggle('ancho',!!ancho);$('#dvid').showModal();vp.play().catch(()=>{})}
 function playVid(i){const v=VIDS[i];playSrc(v[1],'videos/CONTIGO_'+v[0]+'.mp4','img/CONTIGO_'+v[0]+'.jpg')}
-const playLugares=()=>playSrc('Conocé Lugares Para Todos','videos/LUGARES_01_conoce_lugares_para_todos.mp4','img/LUGARES_01_conoce_lugares_para_todos.jpg',true);
+const playLugares=()=>playSrc('Conocé Lugares Para Todos','videos/LUGARES_01_conoce_lugares_para_todos_musica.mp4','img/LUGARES_01_conoce_lugares_para_todos.jpg',true);
 const nav=$('#nav'),ddb=$('.dd-btn');
 const cerrarMenu=()=>{nav.classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');ddb.setAttribute('aria-expanded','false')};
 $('#menuBtn').addEventListener('click',()=>{const o=nav.classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)});
