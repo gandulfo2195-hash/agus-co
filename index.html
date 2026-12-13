@@ -24,7 +24,8 @@
 {"@type":"Organization","@id":"https://agus-co.pages.dev/#empresa","name":"AGUS C.O.","alternateName":["AGUS CO","Agus C.O."],"url":"https://agus-co.pages.dev/","logo":"https://agus-co.pages.dev/img/favicon.png","image":"https://agus-co.pages.dev/img/compartir.jpg","email":"agus.c.o.arg@gmail.com","description":"Empresa de desarrollo de apps y páginas web. Diseña, programa y publica aplicaciones móviles y sitios web, y produce los videos y textos para darlos a conocer. Creadora de CONTIGO.","areaServed":"AR","founder":{"@id":"https://agus-co.pages.dev/#franco"},"knowsAbout":["Desarrollo de aplicaciones Android","Desarrollo de páginas web","Accesibilidad digital","Asistentes de voz","Videos tutoriales"]},
 {"@type":"WebSite","@id":"https://agus-co.pages.dev/#sitio","url":"https://agus-co.pages.dev/","name":"AGUS C.O.","inLanguage":"es-AR","publisher":{"@id":"https://agus-co.pages.dev/#empresa"}},
 {"@type":"Person","@id":"https://agus-co.pages.dev/#franco","name":"Franco Gandulfo","jobTitle":"Director general","image":"https://agus-co.pages.dev/img/franco-gandulfo.jpg","worksFor":{"@id":"https://agus-co.pages.dev/#empresa"},"url":"https://agus-co.pages.dev/#nosotros"},
-{"@type":"MobileApplication","name":"CONTIGO","operatingSystem":"Android, Web","url":"https://contigo-web.pages.dev","applicationCategory":"LifestyleApplication","description":"App para personas con discapacidad, sus familias y los profesionales que las acompañan, con LU, una asistente que habla y escucha.","inLanguage":"es","author":{"@id":"https://agus-co.pages.dev/#franco"},"publisher":{"@id":"https://agus-co.pages.dev/#empresa"}}
+{"@type":"MobileApplication","name":"CONTIGO","operatingSystem":"Android, Web","url":"https://contigo-web.pages.dev","applicationCategory":"LifestyleApplication","description":"App para personas con discapacidad, sus familias y los profesionales que las acompañan, con LU, una asistente que habla y escucha.","inLanguage":"es","author":{"@id":"https://agus-co.pages.dev/#franco"},"publisher":{"@id":"https://agus-co.pages.dev/#empresa"}},
+{"@type":"WebApplication","name":"LU","url":"https://lu-personal.gandulfo2195.workers.dev","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android","description":"Asistente personal por voz y texto: busca en internet, da el clima, pone alarmas y recordatorios y abre páginas.","inLanguage":"es","author":{"@id":"https://agus-co.pages.dev/#franco"},"publisher":{"@id":"https://agus-co.pages.dev/#empresa"},"downloadUrl":"https://lu-personal.gandulfo2195.workers.dev/descargar"}
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -190,6 +191,18 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
 .hint{font-weight:400;font-size:13px;color:var(--soft)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;z-index:20;max-width:calc(100vw - 32px);opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+.lu .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center}
+.lu p.lead{font-size:18px;color:#c3cad1;max-width:36em;margin-top:14px}
+.lu ul.feat{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;color:#c3cad1}
+.lu ul.feat li{display:flex;gap:10px;align-items:baseline}
+.lu ul.feat li::before{content:"";flex:0 0 14px;height:3px;background:var(--red);transform:skewX(-30deg) translateY(-4px)}
+.lu .note{font-size:14px;color:#a7b0b9;margin-top:14px}
+.lucard{background:#1b1f23;border:1px solid #2c3238;border-radius:16px;padding:26px;display:grid;gap:14px}
+.luorb{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff6a5f,#e8251a 55%,#7d120c);box-shadow:0 0 0 10px rgb(232 37 26/.12),0 0 0 22px rgb(232 37 26/.06);display:grid;place-items:center;font:700 26px Saira,sans-serif;color:#fff;margin-bottom:8px}
+.bub{border-radius:12px;padding:10px 14px;max-width:88%;font-size:15px}
+.bub.yo{background:#2c3238;justify-self:end;color:#eef1f3}
+.bub.lu{background:#111317;border:1px solid #2c3238;color:#c3cad1}
+@media(max-width:760px){.lu .in{grid-template-columns:minmax(0,1fr)}.lu ul.feat{grid-template-columns:minmax(0,1fr)}}
 .dir{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center}
 .foto{margin:0;position:relative}
 .foto::after{content:"";position:absolute;left:-14px;bottom:-14px;width:45%;height:8px;background:var(--red);transform:skewX(-30deg)}
@@ -219,8 +232,10 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
         <span class="dd-k">Nuestros proyectos</span>
         <a href="#proyectos" data-pv="contigo"><b>CONTIGO</b><small>App para personas con discapacidad</small></a>
         <a href="#proyectos" data-pv="lugares-para-todos"><b>Lugares Para Todos</b><small>Guía de lugares accesibles</small></a>
+        <a href="#lu"><b>LU</b><small>Asistente personal por voz</small></a>
       </div>
     </div>
+    <a class="l" href="#lu">LU</a>
     <a class="l" href="#videos">Videos</a>
     <a class="l" href="#servicios">Servicios</a>
     <a class="l" href="#planes">Planes</a>
@@ -270,6 +285,32 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
     <div><div class="kick">Página web</div><h2>Lugares Para Todos en video</h2><p>Lugares Para Todos es nuestra guía de lugares accesibles de toda la Argentina: hoteles, restaurantes, comercios, salud, deportes y paseos, con la accesibilidad de cada uno para cada discapacidad. El video muestra cómo se usa en poco más de un minuto.</p>
     <div class="acts" style="margin-top:16px"><button class="pri" type="button" data-lv>Ver el video</button><a class="btn" href="https://lugaresparatodos.pages.dev" target="_blank" rel="noopener">Abrir Lugares Para Todos</a></div></div>
     <button class="wide" type="button" data-lv aria-label="Reproducir el video de Lugares Para Todos"><img src="img/LUGARES_01_conoce_lugares_para_todos.jpg" alt="" loading="lazy" width="1280" height="720"><span class="dur">1:24</span><span class="play"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6Z" fill="#fff"/></svg></span></button>
+  </div>
+</div></section>
+
+<section class="band dk lu" id="lu"><div class="in">
+  <div>
+    <div class="kick">Nuevo · Asistente personal</div>
+    <h2>LU, tu asistente por voz</h2>
+    <p class="lead">LU es la asistente que nació dentro de CONTIGO, ahora también para todos. Le hablás o le escribís y te responde: busca en internet, te dice el clima, pone alarmas y recordatorios, y abre páginas o música.</p>
+    <ul class="feat">
+      <li>Se activa cuando le decís «LU»</li>
+      <li>Busca en internet lo que le pidas</li>
+      <li>Clima, alarmas y recordatorios</li>
+      <li>Abre páginas y música en YouTube</li>
+    </ul>
+    <div class="acts">
+      <a class="btn pri" href="https://lu-personal.gandulfo2195.workers.dev" target="_blank" rel="noopener">Usar LU en la web</a>
+      <a class="btn ghost" href="https://lu-personal.gandulfo2195.workers.dev/descargar" rel="noopener">Descargar la app para Android</a>
+    </div>
+    <p class="note">La app se descarga directo, sin Google Play. <a href="https://github.com/gandulfo2195-hash/lu-descargas" target="_blank" rel="noopener">Cómo instalarla en el celular</a>.</p>
+  </div>
+  <div class="lucard" aria-hidden="true">
+    <div class="luorb">LU</div>
+    <div class="bub yo">LU, ¿qué tiempo hace hoy?</div>
+    <div class="bub lu">En Rosario está soleado, con 27 °C. Más tarde puede refrescar.</div>
+    <div class="bub yo">Avisame en 20 minutos que saque la pizza.</div>
+    <div class="bub lu">Listo, te aviso en 20 minutos.</div>
   </div>
 </div></section>
 
