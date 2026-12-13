@@ -60,6 +60,33 @@
       "enlace": "https://lugaresparatodos.pages.dev",
       "img": "img/lugares-para-todos.png",
       "video": "lugares"
+    },
+    {
+      "id": "lu",
+      "nombre": "LU",
+      "tipo": "asistente",
+      "estado": "Publicada · Web y Android",
+      "color": "#e8251a",
+      "resumen": "Asistente virtual por voz y texto. Nació dentro de CONTIGO y ahora se puede hacer a medida para cualquier negocio: tu propia LU para tu empresa.",
+      "detalle": "LU es la asistente virtual creada por AGUS C.O. Le hablás o le escribís y te responde: busca en internet, da el clima, pone alarmas y recordatorios, y abre páginas o música. Se usa desde el navegador o con la app para Android. La misma tecnología sirve para armar un asistente con el nombre, la voz y la información de tu negocio, que atienda consultas de tus clientes a toda hora.",
+      "funciones": [
+        "Se activa cuando le decís «LU»",
+        "Conversación por voz o por chat",
+        "Busca en internet lo que le pidas",
+        "Clima, alarmas y recordatorios",
+        "Abre páginas y música en YouTube",
+        "Se puede adaptar a cualquier empresa: nombre, voz y respuestas propias"
+      ],
+      "tec": [
+        "Inteligencia artificial",
+        "Reconocimiento y síntesis de voz",
+        "HTML, CSS y JavaScript",
+        "Android",
+        "Cloudflare Workers"
+      ],
+      "enlace": "https://lu-personal.gandulfo2195.workers.dev",
+      "enlaceTxt": "Usar LU en la web",
+      "img": ""
     }
   ]
 }
