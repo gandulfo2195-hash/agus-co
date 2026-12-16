@@ -65,16 +65,19 @@
       "id": "lu",
       "nombre": "LU",
       "tipo": "asistente",
-      "estado": "Publicada · Se pide acá",
+      "estado": "Publicada · Navegador, Android y PC",
       "color": "#e8251a",
-      "resumen": "Asistente virtual por voz y texto. Nació dentro de CONTIGO y ahora se puede hacer a medida para cualquier negocio: tu propia LU para tu empresa.",
-      "detalle": "LU es la asistente virtual creada por AGUS C.O. Le hablás o le escribís y te responde: busca en internet, da el clima, pone alarmas y recordatorios, y abre páginas o música. Es la misma LU que acompaña a las personas en CONTIGO. No hace falta descargar nada: la pedís desde esta página y te damos el acceso para usarla en el navegador. La misma tecnología sirve para armar un asistente con el nombre, la voz y la información de tu negocio, que atienda consultas de tus clientes a toda hora.",
+      "resumen": "Asistente virtual por voz y texto. Nació dentro de CONTIGO y ahora es también un asistente personal para el navegador, el celular Android y la PC. Y se puede hacer a medida para cualquier negocio.",
+      "detalle": "LU es la asistente virtual creada por AGUS C.O. Le decís «LU», le hablás o le escribís, y te responde: busca en internet, da el clima, pone alarmas, temporizadores y recordatorios, y abre páginas o música. También se acuerda de lo que le contás («LU, acordate que…») y lo olvida cuando se lo pedís; en «Lo que LU sabe de vos» ves todo lo que recuerda y lo borrás cuando quieras. Se usa en el navegador sin instalar nada, en una app propia para Android (sin Google Play) o con un programa para PC con Windows. La pedís desde esta página y, cuando la aprobamos, te llega el acceso por mail. La misma tecnología sirve para armar un asistente con el nombre, la voz y la información de tu negocio, que atienda consultas de tus clientes a toda hora.",
       "funciones": [
         "Se activa cuando le decís «LU»",
         "Conversación por voz o por chat",
         "Busca en internet lo que le pidas",
-        "Clima, alarmas y recordatorios",
+        "Clima, alarmas, temporizadores y recordatorios",
         "Abre páginas y música en YouTube",
+        "Recuerda lo que le contás y lo olvida cuando se lo pedís",
+        "«Lo que LU sabe de vos»: ves y borrás todo lo que recuerda",
+        "En el navegador, en Android (sin Google Play) y en PC con Windows",
         "Se puede adaptar a cualquier empresa: nombre, voz y respuestas propias"
       ],
       "tec": [
@@ -82,6 +85,7 @@
         "Reconocimiento y síntesis de voz",
         "HTML, CSS y JavaScript",
         "Android",
+        "Windows",
         "Cloudflare Workers"
       ],
       "enlace": "https://lu-personal.gandulfo2195.workers.dev",
