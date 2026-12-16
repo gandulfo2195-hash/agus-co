@@ -305,7 +305,7 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
       <a class="btn ghost" href="https://lu-personal.gandulfo2195.workers.dev" target="_blank" rel="noopener">Ya tengo mi clave: abrir LU</a>
     </div>
     <p class="note"><b style="color:#eef1f3">¿Querés tu propia LU para tu empresa?</b> Armamos asistentes virtuales con el nombre, la voz y la información de tu negocio. <a href="#contacto" data-plan="Un asistente virtual">Pedí tu presupuesto</a>.</p>
-    <p class="note">No hace falta descargar nada. Pedila con el formulario y te mandamos el acceso para usarla en el navegador de la compu o del celular. Si ya tenés CONTIGO, LU ya está con vos.</p>
+    <p class="note">No hace falta descargar nada. Pedila con el formulario: cuando la aprobamos te llega un mail con el acceso para usarla en el navegador o instalarla en tu Android. Si ya tenés CONTIGO, LU ya está con vos.</p>
   </div>
   <div class="lucard" aria-hidden="true">
     <div class="luorb">LU</div>
@@ -548,6 +548,8 @@ $('#pf').addEventListener('submit',async e=>{
 // Formulario de presupuesto. Con FORM_KEY (clave de web3forms.com) las consultas llegan al correo de la empresa.
 // Sin clave, abre el programa de correo del visitante con el mensaje ya escrito.
 const FORM_KEY='77949cca-4933-4e20-bc14-c2f8cc2dafcf';
+// Pedidos de LU: programa de Google (Apps Script) que manda el mail con Aprobar / Rechazar.
+const LU_PEDIDOS='https://script.google.com/macros/s/AKfycbxFSOTEex3nc0l1aEUVJinQULEMAhDrGHZwUX4u9rxBcuncvq_pKK-Q5XNI7U08rnEk/exec';
 $('#qf').addEventListener('submit',async e=>{
   e.preventDefault();
   const st=$('#q-st'),btn=$('#q-send');
@@ -562,6 +564,17 @@ $('#qf').addEventListener('submit',async e=>{
     st.textContent='Se abrió tu correo con el mensaje listo para enviar.';return;
   }
   btn.disabled=true;st.textContent='Enviando…';
+  if(d.tipo==='Quiero usar LU'){
+    // Los pedidos de LU van al programa de aprobación (Apps Script): llega un mail con Aprobar / Rechazar
+    // y, al aprobar, la persona recibe el link y la app. La respuesta de Google no se puede leer (no-cors).
+    try{
+      await fetch(LU_PEDIDOS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({tipo:'pedido',nombre:d.nombre,email:d.email,mensaje:d.msg})});
+      $('#qf').reset();st.classList.add('ok');st.textContent='¡Gracias! Recibimos tu pedido de LU. Cuando lo aprobemos te llega un mail con el acceso.';
+    }catch(x){st.classList.add('err');st.textContent='No se pudo enviar. Probá de nuevo o escribinos a '+(state.contacto.email||'agus.c.o.arg@gmail.com')+'.'}
+    finally{btn.disabled=false}
+    return;
+  }
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({access_key:FORM_KEY,subject:asunto,from_name:'Sitio web AGUS C.O.',replyto:d.email,Nombre:d.nombre,Correo:d.email,Necesita:d.tipo,Mensaje:d.msg,botcheck:false})});
