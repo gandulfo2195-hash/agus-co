@@ -30,7 +30,7 @@
         "Cloudflare Pages para la versión web"
       ],
       "enlace": "https://contigo-web.pages.dev",
-      "img": "img/CONTIGO_01_conoce_contigo.jpg",
+      "img": "img/CONTIGO_01_conoce_contigo.webp",
       "videos": true,
       "enlaceTxt": "Usar CONTIGO en el navegador",
       "play": "https://play.google.com/store/apps/details?id=com.contigo"
@@ -60,7 +60,7 @@
         "Cloudflare Pages"
       ],
       "enlace": "https://lugaresparatodos.pages.dev",
-      "img": "img/lugares-para-todos.png",
+      "img": "img/lugares-para-todos.webp",
       "video": "lugares"
     },
     {
@@ -92,7 +92,7 @@
       ],
       "enlace": "https://lu-personal.gandulfo2195.workers.dev",
       "enlaceTxt": "Abrir LU (si ya tenés tu clave)",
-      "img": "img/LU_01_conoce_lu.jpg",
+      "img": "img/LU_01_conoce_lu.webp",
       "video": "lu"
     }
   ]

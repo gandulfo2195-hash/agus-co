@@ -23,7 +23,7 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://agus-co.pages.dev/#empresa","name":"AGUS C.O.","alternateName":["AGUS CO","Agus C.O."],"url":"https://agus-co.pages.dev/","logo":"https://agus-co.pages.dev/img/favicon.png","image":"https://agus-co.pages.dev/img/compartir.jpg","email":"agus.c.o.arg@gmail.com","description":"Empresa de desarrollo de apps y páginas web. Diseña, programa y publica aplicaciones móviles y sitios web, y produce los videos y textos para darlos a conocer. Creadora de CONTIGO y de LU, su asistente virtual.","areaServed":"AR","founder":{"@id":"https://agus-co.pages.dev/#franco"},"knowsAbout":["Desarrollo de aplicaciones Android","Desarrollo de páginas web","Accesibilidad digital","Asistentes de voz","Asistentes virtuales para empresas","Videos tutoriales"]},
 {"@type":"WebSite","@id":"https://agus-co.pages.dev/#sitio","url":"https://agus-co.pages.dev/","name":"AGUS C.O.","inLanguage":"es-AR","publisher":{"@id":"https://agus-co.pages.dev/#empresa"}},
-{"@type":"Person","@id":"https://agus-co.pages.dev/#franco","name":"Franco Gandulfo","jobTitle":"Director general","image":"https://agus-co.pages.dev/img/franco-gandulfo.jpg","worksFor":{"@id":"https://agus-co.pages.dev/#empresa"},"url":"https://agus-co.pages.dev/#nosotros"},
+{"@type":"Person","@id":"https://agus-co.pages.dev/#franco","name":"Franco Gandulfo","jobTitle":"Director general","image":"https://agus-co.pages.dev/img/franco-gandulfo.webp","worksFor":{"@id":"https://agus-co.pages.dev/#empresa"},"url":"https://agus-co.pages.dev/#nosotros"},
 {"@type":"MobileApplication","name":"CONTIGO","operatingSystem":"Android, Web","url":"https://contigo-web.pages.dev","installUrl":"https://play.google.com/store/apps/details?id=com.contigo","offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"},"applicationCategory":"LifestyleApplication","description":"App para personas con discapacidad, sus familias y los profesionales que las acompañan, con LU, una asistente que habla y escucha.","inLanguage":"es","author":{"@id":"https://agus-co.pages.dev/#franco"},"publisher":{"@id":"https://agus-co.pages.dev/#empresa"}},
 {"@type":"WebApplication","name":"LU","alternateName":"LU, asistente virtual de AGUS C.O.","url":"https://lu-personal.gandulfo2195.workers.dev","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","description":"La misma asistente de la app CONTIGO, por voz y texto: busca en internet, da el clima, pone alarmas y recordatorios y abre páginas.","inLanguage":"es","author":{"@id":"https://agus-co.pages.dev/#franco"},"publisher":{"@id":"https://agus-co.pages.dev/#empresa"}}
 ]}
@@ -81,6 +81,7 @@ nav button.l{border:0;min-height:0;background:none;font:500 15px Inter,sans-seri
 .hero p.lead{font-size:18px;color:#c3cad1;max-width:34em;margin-top:18px}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .desde{margin:14px 0 0;font-size:15px;opacity:.85}
+.mas{font-weight:600;color:var(--red-txt);text-decoration:none}.mas:hover{text-decoration:underline}
 .webapp{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.webapp a{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}.webapp span{opacity:.75;font-size:15px}
 .ghost{color:#fff;border-color:#59616b}
 .ghost:hover{border-color:#fff}
@@ -230,6 +231,7 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
   <a class="logo" href="#inicio" aria-label="AGUS C.O., inicio"><img src="img/logo-light.png" alt="AGUS C.O." width="734" height="220"></a>
   <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="navLinks"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menú</button>
   <div class="links" id="navLinks">
+    <a class="l" href="#servicios">Servicios</a>
     <div class="dd">
       <button class="l dd-btn" type="button" aria-expanded="false" aria-controls="ddProy">Proyectos<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
       <div class="dd-menu" id="ddProy">
@@ -245,9 +247,7 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
       </div>
     </div>
     <a class="l" href="#lu">LU</a>
-    <a class="l" href="#videos">Videos</a>
-    <a class="l" href="#servicios">Servicios</a>
-    <a class="l" href="#planes">Planes</a>
+    <a class="l" href="#planes">Precios</a>
     <a class="l" href="#nosotros">Quiénes somos</a>
     <a class="l" href="#contacto">Contacto</a>
   </div>
@@ -279,23 +279,34 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
       </div>
     </div>
     <div class="phone">
-      <video id="heroVid" src="videos/CONTIGO_01_conoce_contigo.mp4" poster="img/CONTIGO_01_conoce_contigo.jpg" autoplay muted loop playsinline aria-label="Video de presentación de CONTIGO, sin sonido"></video>
+      <video id="heroVid" src="videos/CONTIGO_01_conoce_contigo.mp4" poster="img/CONTIGO_01_conoce_contigo.webp" autoplay muted loop playsinline aria-label="Video de presentación de CONTIGO, sin sonido"></video>
       <span class="cap">CONTIGO · Android y web</span>
     </div>
   </div>
 </header>
 
-<section class="band" id="videos"><div class="in">
+<section class="band" id="servicios"><div class="in">
+  <div class="head"><div><div class="kick">Servicios</div><h2>Qué hacemos</h2><p>Programación y comunicación en un mismo equipo: construimos el producto y también lo contamos.</p></div></div>
+  <div class="cols">
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="3" width="22" height="42" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 39h8" stroke="#e8251a" stroke-width="3" stroke-linecap="round"/></svg><h3>Apps móviles</h3><p>Aplicaciones Android de punta a punta: diseño de pantallas, programación, pruebas, firma y publicación en Google Play.</p><p><a class="mas" href="servicios/desarrollo-de-apps/">Más sobre apps móviles →</a></p></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="8" width="42" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M3 16h42" stroke="currentColor" stroke-width="2.5"/><path d="M11 26l-4 4 4 4M37 26l4 4-4 4M27 24l-6 12" fill="none" stroke="#e8251a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Páginas web</h3><p>Sitios para empresas, instituciones y emprendimientos, rápidos y prolijos en el celular y en la computadora.</p><p><a class="mas" href="servicios/paginas-web/">Más sobre páginas web →</a></p></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="30" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M34 20l10-6v20l-10-6Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 18l9 6-9 6Z" fill="#e8251a"/></svg><h3>Comunicación y contenido</h3><p>Videos tutoriales, textos para redes, folletos y presentaciones para lanzar y explicar cada producto.</p><p><a class="mas" href="servicios/videos-y-contenido/">Más sobre comunicación y contenido →</a></p></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H18l-8 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="12" cy="21" r="2.2" fill="#e8251a"/><circle cx="20" cy="21" r="2.2" fill="#e8251a"/><circle cx="28" cy="21" r="2.2" fill="#e8251a"/><path d="M42 18v8M46 20v4" stroke="#e8251a" stroke-width="2.5" stroke-linecap="round"/></svg><h3>Asistentes virtuales</h3><p>Tu propia LU: un asistente por voz o chat con el nombre y la información de tu negocio, que responde consultas a toda hora en tu web o tu app.</p><p><a class="mas" href="servicios/asistente-virtual/">Más sobre asistentes virtuales →</a></p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="proyectos"><div class="in">
   <div class="head">
-    <div><div class="kick">Proyectos en video</div><h2>CONTIGO en video</h2><p>CONTIGO es nuestra app para personas con discapacidad, sus familias y los profesionales que las acompañan. Estos videos muestran cada función en menos de un minuto.</p><div class="acts" style="margin-top:16px"><a class="btn pri" href="https://contigo-web.pages.dev" target="_blank" rel="noopener">Usar CONTIGO en el navegador</a></div></div>
-    <div class="nav2"><button type="button" id="prev" aria-label="Videos anteriores">‹</button><button type="button" id="next" aria-label="Videos siguientes">›</button></div>
+    <div><div class="kick">Portfolio</div><h2>Proyectos</h2><p>Apps, páginas web y asistentes virtuales desarrollados por AGUS C.O. Tocá «Revisar el proyecto» para ver qué hace, sus funciones y cómo está hecho.</p></div>
+    <div class="tools" role="group" aria-label="Filtrar proyectos">
+      <button class="chip" type="button" data-f="todos" aria-pressed="true">Todos</button>
+      <button class="chip" type="button" data-f="app" aria-pressed="false">Apps</button>
+      <button class="chip" type="button" data-f="web" aria-pressed="false">Páginas web</button>
+      <button class="chip" type="button" data-f="asistente" aria-pressed="false">Asistentes virtuales</button>
+      <input id="q" type="search" placeholder="Buscar proyecto" aria-label="Buscar proyecto">
+    </div>
   </div>
-  <div class="rail" id="rail" tabindex="0" aria-label="Videos de CONTIGO"></div>
-  <div class="lpt" id="v-lugares">
-    <div><div class="kick">Página web</div><h2>Lugares Para Todos en video</h2><p>Lugares Para Todos es nuestra guía de lugares accesibles de toda la Argentina: hoteles, restaurantes, comercios, salud, deportes y paseos, con la accesibilidad de cada uno para cada discapacidad. El video muestra cómo se usa en poco más de un minuto.</p>
-    <div class="acts" style="margin-top:16px"><button class="pri" type="button" data-lv>Ver el video</button><a class="btn" href="https://lugaresparatodos.pages.dev" target="_blank" rel="noopener">Abrir Lugares Para Todos</a></div></div>
-    <button class="wide" type="button" data-lv aria-label="Reproducir el video de Lugares Para Todos"><img src="img/LUGARES_01_conoce_lugares_para_todos.jpg" alt="" loading="lazy" width="1280" height="720"><span class="dur">1:24</span><span class="play"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6Z" fill="#fff"/></svg></span></button>
-  </div>
+  <div class="grid" id="list"></div>
 </div></section>
 
 <section class="band dk lu" id="lu"><div class="in">
@@ -327,30 +338,19 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
     <p class="note">Pedila con el formulario: cuando la aprobamos te llega un mail con el acceso para usarla en el navegador o instalarla en tu Android. Si ya tenés CONTIGO, LU ya está con vos.</p>
     <p class="note"><b style="color:#eef1f3">¿Querés tu propia LU para tu empresa?</b> Armamos asistentes virtuales con el nombre, la voz y la información de tu negocio. <a href="#contacto" data-plan="Un asistente virtual">Pedí tu presupuesto</a>.</p>
   </div>
-  <button class="wide luvid" type="button" data-luv aria-label="Reproducir el video de LU"><img src="img/LU_01_conoce_lu.jpg" alt="" loading="lazy" width="720" height="1280"><span class="dur">0:29</span><span class="play"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6Z" fill="#fff"/></svg></span></button>
+  <button class="wide luvid" type="button" data-luv aria-label="Reproducir el video de LU"><img src="img/LU_01_conoce_lu.webp" alt="" loading="lazy" width="720" height="1280"><span class="dur">0:29</span><span class="play"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6Z" fill="#fff"/></svg></span></button>
 </div></section>
 
-<section class="band alt" id="proyectos"><div class="in">
+<section class="band" id="videos"><div class="in">
   <div class="head">
-    <div><div class="kick">Portfolio</div><h2>Proyectos</h2><p>Apps, páginas web y asistentes virtuales desarrollados por AGUS C.O. Tocá «Revisar el proyecto» para ver qué hace, sus funciones y cómo está hecho.</p></div>
-    <div class="tools" role="group" aria-label="Filtrar proyectos">
-      <button class="chip" type="button" data-f="todos" aria-pressed="true">Todos</button>
-      <button class="chip" type="button" data-f="app" aria-pressed="false">Apps</button>
-      <button class="chip" type="button" data-f="web" aria-pressed="false">Páginas web</button>
-      <button class="chip" type="button" data-f="asistente" aria-pressed="false">Asistentes virtuales</button>
-      <input id="q" type="search" placeholder="Buscar proyecto" aria-label="Buscar proyecto">
-    </div>
+    <div><div class="kick">Proyectos en video</div><h2>CONTIGO en video</h2><p>CONTIGO es nuestra app para personas con discapacidad, sus familias y los profesionales que las acompañan. Estos videos muestran cada función en menos de un minuto.</p><div class="acts" style="margin-top:16px"><a class="btn pri" href="https://contigo-web.pages.dev" target="_blank" rel="noopener">Usar CONTIGO en el navegador</a></div></div>
+    <div class="nav2"><button type="button" id="prev" aria-label="Videos anteriores">‹</button><button type="button" id="next" aria-label="Videos siguientes">›</button></div>
   </div>
-  <div class="grid" id="list"></div>
-</div></section>
-
-<section class="band" id="servicios"><div class="in">
-  <div class="head"><div><div class="kick">Servicios</div><h2>Qué hacemos</h2><p>Programación y comunicación en un mismo equipo: construimos el producto y también lo contamos.</p></div></div>
-  <div class="cols">
-    <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="3" width="22" height="42" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 39h8" stroke="#e8251a" stroke-width="3" stroke-linecap="round"/></svg><h3>Apps móviles</h3><p>Aplicaciones Android de punta a punta: diseño de pantallas, programación, pruebas, firma y publicación en Google Play.</p></div>
-    <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="8" width="42" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M3 16h42" stroke="currentColor" stroke-width="2.5"/><path d="M11 26l-4 4 4 4M37 26l4 4-4 4M27 24l-6 12" fill="none" stroke="#e8251a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Páginas web</h3><p>Sitios para empresas, instituciones y emprendimientos, rápidos y prolijos en el celular y en la computadora.</p></div>
-    <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="30" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M34 20l10-6v20l-10-6Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 18l9 6-9 6Z" fill="#e8251a"/></svg><h3>Comunicación y contenido</h3><p>Videos tutoriales, textos para redes, folletos y presentaciones para lanzar y explicar cada producto.</p></div>
-    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H18l-8 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="12" cy="21" r="2.2" fill="#e8251a"/><circle cx="20" cy="21" r="2.2" fill="#e8251a"/><circle cx="28" cy="21" r="2.2" fill="#e8251a"/><path d="M42 18v8M46 20v4" stroke="#e8251a" stroke-width="2.5" stroke-linecap="round"/></svg><h3>Asistentes virtuales</h3><p>Tu propia LU: un asistente por voz o chat con el nombre y la información de tu negocio, que responde consultas a toda hora en tu web o tu app.</p></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Videos de CONTIGO"></div>
+  <div class="lpt" id="v-lugares">
+    <div><div class="kick">Página web</div><h2>Lugares Para Todos en video</h2><p>Lugares Para Todos es nuestra guía de lugares accesibles de toda la Argentina: hoteles, restaurantes, comercios, salud, deportes y paseos, con la accesibilidad de cada uno para cada discapacidad. El video muestra cómo se usa en poco más de un minuto.</p>
+    <div class="acts" style="margin-top:16px"><button class="pri" type="button" data-lv>Ver el video</button><a class="btn" href="https://lugaresparatodos.pages.dev" target="_blank" rel="noopener">Abrir Lugares Para Todos</a></div></div>
+    <button class="wide" type="button" data-lv aria-label="Reproducir el video de Lugares Para Todos"><img src="img/LUGARES_01_conoce_lugares_para_todos.webp" alt="" loading="lazy" width="1280" height="720"><span class="dur">1:24</span><span class="play"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6Z" fill="#fff"/></svg></span></button>
   </div>
 </div></section>
 
@@ -375,7 +375,7 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
 </div></section>
 
 <section class="band" id="nosotros"><div class="in dir">
-  <figure class="foto"><img src="img/franco-gandulfo.jpg" alt="Franco Gandulfo, director general de AGUS C.O." width="600" height="600" loading="lazy"></figure>
+  <figure class="foto"><img src="img/franco-gandulfo.webp" alt="Franco Gandulfo, director general de AGUS C.O." width="600" height="600" loading="lazy"></figure>
   <div>
     <div class="kick">Quiénes somos</div>
     <h2>Franco Gandulfo</h2>
@@ -430,7 +430,7 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
 </form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script id="data" type="application/json">{"contacto":{"email":"agus.c.o.arg@gmail.com","tel":"","ciudad":""},"proyectos":[{"id":"contigo","nombre":"CONTIGO","tipo":"app","estado":"Disponible en Google Play · Web abierta","color":"#e8251a","resumen":"App para Android y navegador, para personas con discapacidad, sus familias y los profesionales que las acompañan, con LU, una asistente que habla y escucha.","detalle":"CONTIGO acompaña la vida diaria: rutina del día, medicamentos, turnos médicos, emergencias y ayuda para calmarse. También se puede usar desde cualquier navegador, en la compu o el celular, sin instalar nada. Tiene 32 pantallas y cada persona elige las secciones que quiere usar. Los datos quedan en el celular y la copia en la nube es opcional. Incluye una cuenta profesional para terapeutas, médicos y acompañantes.","funciones":["Hablar con LU por chat o por voz","Emergencia: llamar, avisar a contactos y compartir ubicación","Modo calma: respiración guiada y plan de apoyo","Mi día: rutina paso a paso y modo guiado","Medicamentos con horarios y avisos","Turnos médicos, terapias y registro de salud","Modo cuidador y cuenta profesional"],"tec":["Android SDK 36","HTML, CSS y JavaScript","Gradle","Cloudflare Workers para la IA de LU","Cloudflare Pages para la versión web"],"enlace":"https://contigo-web.pages.dev","img":"img/CONTIGO_01_conoce_contigo.jpg","videos":true,"enlaceTxt":"Usar CONTIGO en el navegador","play":"https://play.google.com/store/apps/details?id=com.contigo"},{"id":"lugares-para-todos","nombre":"Lugares Para Todos","tipo":"web","estado":"Publicada","color":"#123a6b","resumen":"Página web para encontrar lugares accesibles en toda la Argentina: hoteles, restaurantes, comercios, salud y deportes, para personas con discapacidad y sus familias.","detalle":"Lugares Para Todos muestra más de 100.000 lugares de todo el país en un mapa, con información de accesibilidad para cada discapacidad. Se busca por ciudad o con la ubicación del celular, en cuatro secciones: Viajes, Comercios, Salud y Deportes. La gente puede contar cómo es cada lugar y avisar cómo está la fila en ese momento, y los negocios pueden aparecer primero con el plan Destacado. Es un proyecto de AGUS C.O., relacionado con la app CONTIGO.","funciones":["Buscar en cualquier ciudad o barrio, o con la ubicación del celular","Secciones Viajes, Comercios, Salud y Deportes","Filtro por tipo de discapacidad e interruptor «Solo lugares accesibles»","Mapa con colores según la accesibilidad de cada lugar","Ficha de cada lugar con horarios, cómo llegar y botón para compartir","«¿Estuviste?»: la gente cuenta cómo es la accesibilidad","Fila en vivo: cómo está la espera ahora","Plan Destacado para que los negocios aparezcan primero"],"tec":["HTML, CSS y JavaScript","MapLibre y OpenFreeMap","Datos de OpenStreetMap","Cloudflare Pages"],"enlace":"https://lugaresparatodos.pages.dev","img":"img/lugares-para-todos.png","video":"lugares"},{"id":"lu","nombre":"LU","tipo":"asistente","estado":"Publicada · Navegador, Android y PC","color":"#e8251a","resumen":"Asistente virtual por voz y texto. Nació dentro de CONTIGO y ahora es también un asistente personal para el navegador, el celular Android y la PC. Y se puede hacer a medida para cualquier negocio.","detalle":"LU es la asistente virtual creada por AGUS C.O. Le decís «LU», le hablás o le escribís, y te responde: busca en internet, da el clima, pone alarmas, temporizadores y recordatorios, y abre páginas o música. También se acuerda de lo que le contás («LU, acordate que…») y lo olvida cuando se lo pedís; en «Lo que LU sabe de vos» ves todo lo que recuerda y lo borrás cuando quieras. Se usa en el navegador sin instalar nada, en una app propia para Android (sin Google Play) o con un programa para PC con Windows. La pedís desde esta página y, cuando la aprobamos, te llega el acceso por mail. La misma tecnología sirve para armar un asistente con el nombre, la voz y la información de tu negocio, que atienda consultas de tus clientes a toda hora.","funciones":["Se activa cuando le decís «LU»","Conversación por voz o por chat","Busca en internet lo que le pidas","Clima, alarmas, temporizadores y recordatorios","Abre páginas y música en YouTube","Recuerda lo que le contás y lo olvida cuando se lo pedís","«Lo que LU sabe de vos»: ves y borrás todo lo que recuerda","En el navegador, en Android (sin Google Play) y en PC con Windows","Se puede adaptar a cualquier empresa: nombre, voz y respuestas propias"],"tec":["Inteligencia artificial","Reconocimiento y síntesis de voz","HTML, CSS y JavaScript","Android","Windows","Cloudflare Workers"],"enlace":"https://lu-personal.gandulfo2195.workers.dev","enlaceTxt":"Abrir LU (si ya tenés tu clave)","img":"img/LU_01_conoce_lu.jpg","video":"lu"}]}</script>
+<script id="data" type="application/json">{"contacto":{"email":"agus.c.o.arg@gmail.com","tel":"","ciudad":""},"proyectos":[{"id":"contigo","nombre":"CONTIGO","tipo":"app","estado":"Disponible en Google Play · Web abierta","color":"#e8251a","resumen":"App para Android y navegador, para personas con discapacidad, sus familias y los profesionales que las acompañan, con LU, una asistente que habla y escucha.","detalle":"CONTIGO acompaña la vida diaria: rutina del día, medicamentos, turnos médicos, emergencias y ayuda para calmarse. También se puede usar desde cualquier navegador, en la compu o el celular, sin instalar nada. Tiene 32 pantallas y cada persona elige las secciones que quiere usar. Los datos quedan en el celular y la copia en la nube es opcional. Incluye una cuenta profesional para terapeutas, médicos y acompañantes.","funciones":["Hablar con LU por chat o por voz","Emergencia: llamar, avisar a contactos y compartir ubicación","Modo calma: respiración guiada y plan de apoyo","Mi día: rutina paso a paso y modo guiado","Medicamentos con horarios y avisos","Turnos médicos, terapias y registro de salud","Modo cuidador y cuenta profesional"],"tec":["Android SDK 36","HTML, CSS y JavaScript","Gradle","Cloudflare Workers para la IA de LU","Cloudflare Pages para la versión web"],"enlace":"https://contigo-web.pages.dev","img":"img/CONTIGO_01_conoce_contigo.webp","videos":true,"enlaceTxt":"Usar CONTIGO en el navegador","play":"https://play.google.com/store/apps/details?id=com.contigo"},{"id":"lugares-para-todos","nombre":"Lugares Para Todos","tipo":"web","estado":"Publicada","color":"#123a6b","resumen":"Página web para encontrar lugares accesibles en toda la Argentina: hoteles, restaurantes, comercios, salud y deportes, para personas con discapacidad y sus familias.","detalle":"Lugares Para Todos muestra más de 100.000 lugares de todo el país en un mapa, con información de accesibilidad para cada discapacidad. Se busca por ciudad o con la ubicación del celular, en cuatro secciones: Viajes, Comercios, Salud y Deportes. La gente puede contar cómo es cada lugar y avisar cómo está la fila en ese momento, y los negocios pueden aparecer primero con el plan Destacado. Es un proyecto de AGUS C.O., relacionado con la app CONTIGO.","funciones":["Buscar en cualquier ciudad o barrio, o con la ubicación del celular","Secciones Viajes, Comercios, Salud y Deportes","Filtro por tipo de discapacidad e interruptor «Solo lugares accesibles»","Mapa con colores según la accesibilidad de cada lugar","Ficha de cada lugar con horarios, cómo llegar y botón para compartir","«¿Estuviste?»: la gente cuenta cómo es la accesibilidad","Fila en vivo: cómo está la espera ahora","Plan Destacado para que los negocios aparezcan primero"],"tec":["HTML, CSS y JavaScript","MapLibre y OpenFreeMap","Datos de OpenStreetMap","Cloudflare Pages"],"enlace":"https://lugaresparatodos.pages.dev","img":"img/lugares-para-todos.webp","video":"lugares"},{"id":"lu","nombre":"LU","tipo":"asistente","estado":"Publicada · Navegador, Android y PC","color":"#e8251a","resumen":"Asistente virtual por voz y texto. Nació dentro de CONTIGO y ahora es también un asistente personal para el navegador, el celular Android y la PC. Y se puede hacer a medida para cualquier negocio.","detalle":"LU es la asistente virtual creada por AGUS C.O. Le decís «LU», le hablás o le escribís, y te responde: busca en internet, da el clima, pone alarmas, temporizadores y recordatorios, y abre páginas o música. También se acuerda de lo que le contás («LU, acordate que…») y lo olvida cuando se lo pedís; en «Lo que LU sabe de vos» ves todo lo que recuerda y lo borrás cuando quieras. Se usa en el navegador sin instalar nada, en una app propia para Android (sin Google Play) o con un programa para PC con Windows. La pedís desde esta página y, cuando la aprobamos, te llega el acceso por mail. La misma tecnología sirve para armar un asistente con el nombre, la voz y la información de tu negocio, que atienda consultas de tus clientes a toda hora.","funciones":["Se activa cuando le decís «LU»","Conversación por voz o por chat","Busca en internet lo que le pidas","Clima, alarmas, temporizadores y recordatorios","Abre páginas y música en YouTube","Recuerda lo que le contás y lo olvida cuando se lo pedís","«Lo que LU sabe de vos»: ves y borrás todo lo que recuerda","En el navegador, en Android (sin Google Play) y en PC con Windows","Se puede adaptar a cualquier empresa: nombre, voz y respuestas propias"],"tec":["Inteligencia artificial","Reconocimiento y síntesis de voz","HTML, CSS y JavaScript","Android","Windows","Cloudflare Workers"],"enlace":"https://lu-personal.gandulfo2195.workers.dev","enlaceTxt":"Abrir LU (si ya tenés tu clave)","img":"img/LU_01_conoce_lu.webp","video":"lu"}]}</script>
 <script>
 {
 const VIDS=[["01_conoce_contigo","Conocé CONTIGO",44.7],["02_lu_asistente","LU, la asistente que escucha y habla",50.7],["03_medicamentos","Medicamentos: avisos a horario",34],["04_turnos_medicos","Turnos médicos siempre actualizados",41.3],["05_emergencias","Emergencias: SOS y datos médicos en QR",33.8],["06_modo_calma","Modo calma",29.8],["07_mi_dia","Mi día",32.4],["08_familia_cuidadores","Familia y cuidadores",38.8],["09_accesibilidad","Hecha para que todos puedan",31.2],["10_terapias","Terapias: días, horarios y avisos",25.7],["11_salud_especial","Salud especial y equipos médicos",25.2],["12_facturas_servicios","Facturas y servicios",37.3],["13_compras_y_salidas","Compras y salidas",25.3],["14_recetas_y_comidas","Recetas paso a paso",17.7],["15_limpieza_y_lavarropas","Limpieza y lavarropas",22.6],["16_higiene_personal","Higiene personal",27],["17_ropa","Ropa: qué me pongo hoy",23],["18_mascotas","Mascotas",17.8],["19_gps_y_como_llegar","GPS y cómo llegar",21.1],["20_reparar_o_instalar","Reparar o instalar",29.2],["21_temporizador","Temporizador visual",14],["22_gustos_y_momentos","Mis gustos y momentos",28],["23_cuenta_profesional","Cuenta profesional",30.5],["24_crear_cuenta_personal","Cómo crear tu cuenta",35.9],["25_crear_cuenta_profesional","Crear una cuenta profesional",23.5]];
@@ -441,21 +441,22 @@ let filtro='todos',editId=null,newImg=null,dirty=false;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okUrl=u=>/^https:\/\//i.test(u||'');
+{const pp=new URLSearchParams(location.search).get('plan');if(pp&&[...$('#q-tipo').options].some(o=>o.value===pp))$('#q-tipo').value=pp}
 const okImg=u=>/^data:image\/(png|jpeg|webp);base64,/.test(u||'')||/^img\/[\w.-]+\.(jpg|png)$/.test(u||'');
 const okCol=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#e8251a';
 const tipoTxt=t=>t==='web'?'Página web':t==='asistente'?'Asistente virtual':'App';
 const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
 $('#yr').textContent=new Date().getFullYear();
 
-$('#rail').innerHTML=VIDS.map((v,i)=>`<button class="vid" type="button" data-v="${i}"><span class="pv"><img src="img/CONTIGO_${v[0]}.jpg" alt="" loading="lazy" width="480" height="854"><span class="dur">${mmss(v[2])}</span><span class="play"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6Z" fill="#fff"/></svg></span></span><span class="t">${esc(v[1])}</span></button>`).join('');
+$('#rail').innerHTML=VIDS.map((v,i)=>`<button class="vid" type="button" data-v="${i}"><span class="pv"><img src="img/CONTIGO_${v[0]}.webp" alt="" loading="lazy" width="480" height="854"><span class="dur">${mmss(v[2])}</span><span class="play"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6Z" fill="#fff"/></svg></span></span><span class="t">${esc(v[1])}</span></button>`).join('');
 const rail=$('#rail');
 const step=d=>rail.scrollBy({left:d*rail.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 function playSrc(t,src,poster,ancho){const vp=$('#vp');$('#vt').textContent=t;vp.src=src;vp.poster=poster;$('#dvid').classList.toggle('ancho',!!ancho);$('#dvid').showModal();vp.play().catch(()=>{})}
-function playVid(i){const v=VIDS[i];playSrc(v[1],'videos/CONTIGO_'+v[0]+'.mp4','img/CONTIGO_'+v[0]+'.jpg')}
-const playLu=()=>playSrc('Conocé LU','videos/LU_01_conoce_lu.mp4','img/LU_01_conoce_lu.jpg');
-const playLugares=()=>playSrc('Conocé Lugares Para Todos','videos/LUGARES_01_conoce_lugares_para_todos_musica.mp4','img/LUGARES_01_conoce_lugares_para_todos.jpg',true);
+function playVid(i){const v=VIDS[i];playSrc(v[1],'videos/CONTIGO_'+v[0]+'.mp4','img/CONTIGO_'+v[0]+'.webp')}
+const playLu=()=>playSrc('Conocé LU','videos/LU_01_conoce_lu.mp4','img/LU_01_conoce_lu.webp');
+const playLugares=()=>playSrc('Conocé Lugares Para Todos','videos/LUGARES_01_conoce_lugares_para_todos_musica.mp4','img/LUGARES_01_conoce_lugares_para_todos.webp',true);
 const nav=$('#nav'),ddb=$('.dd-btn');
 const cerrarMenu=()=>{nav.classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');ddb.setAttribute('aria-expanded','false')};
 $('#menuBtn').addEventListener('click',()=>{const o=nav.classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)});
