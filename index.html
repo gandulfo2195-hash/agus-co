@@ -25,7 +25,8 @@
 {"@type":"WebSite","@id":"https://agus-co.pages.dev/#sitio","url":"https://agus-co.pages.dev/","name":"AGUS C.O.","inLanguage":"es-AR","publisher":{"@id":"https://agus-co.pages.dev/#empresa"}},
 {"@type":"Person","@id":"https://agus-co.pages.dev/#franco","name":"Franco Gandulfo","jobTitle":"Director general","image":"https://agus-co.pages.dev/img/franco-gandulfo.webp","worksFor":{"@id":"https://agus-co.pages.dev/#empresa"},"url":"https://agus-co.pages.dev/#nosotros"},
 {"@type":"MobileApplication","name":"CONTIGO","operatingSystem":"Android, Web","url":"https://contigo-web.pages.dev","installUrl":"https://play.google.com/store/apps/details?id=com.contigo","offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"},"applicationCategory":"LifestyleApplication","description":"App para personas con discapacidad, sus familias y los profesionales que las acompañan, con LU, una asistente que habla y escucha.","inLanguage":"es","author":{"@id":"https://agus-co.pages.dev/#franco"},"publisher":{"@id":"https://agus-co.pages.dev/#empresa"}},
-{"@type":"WebApplication","name":"LU","alternateName":"LU, asistente virtual de AGUS C.O.","url":"https://lu-personal.gandulfo2195.workers.dev","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","description":"La misma asistente de la app CONTIGO, por voz y texto: busca en internet, da el clima, pone alarmas y recordatorios y abre páginas.","inLanguage":"es","author":{"@id":"https://agus-co.pages.dev/#franco"},"publisher":{"@id":"https://agus-co.pages.dev/#empresa"}}
+{"@type":"WebApplication","name":"LU","alternateName":"LU, asistente virtual de AGUS C.O.","url":"https://lu-personal.gandulfo2195.workers.dev","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","description":"La misma asistente de la app CONTIGO, por voz y texto: busca en internet, da el clima, pone alarmas y recordatorios y abre páginas.","inLanguage":"es","author":{"@id":"https://agus-co.pages.dev/#franco"},"publisher":{"@id":"https://agus-co.pages.dev/#empresa"}},
+{"@type":"FAQPage","@id":"https://agus-co.pages.dev/#preguntas","mainEntity":[{"@type": "Question", "name": "¿Cuánto tarda en estar lista?", "acceptedAnswer": {"@type": "Answer", "text": "Una página web, entre 2 y 4 semanas. Una app, desde 6 semanas. Los videos y el contenido para redes, entre 1 y 2 semanas. Al darte el presupuesto te pasamos una fecha de entrega para tu proyecto."}}, {"@type": "Question", "name": "¿Cómo se paga?", "acceptedAnswer": {"@type": "Answer", "text": "Por transferencia bancaria o Mercado Pago. Se paga una parte al empezar y el resto en cuotas sin interés: hasta 3 cuotas en páginas web y hasta 6 en apps."}}, {"@type": "Question", "name": "¿Puedo pedir cambios?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Antes de programar te mostramos el diseño para que lo apruebes, y durante el trabajo vas probando versiones y pidiendo ajustes. Después de la entrega, los cambios chicos de todos los meses entran en el mantenimiento mensual."}}, {"@type": "Question", "name": "¿Necesito tener dominio y alojamiento?", "acceptedAnswer": {"@type": "Answer", "text": "No. Publicamos tu página en internet sin costo de alojamiento. Si querés una dirección propia, como tunegocio.com.ar, te ayudamos a registrarla a tu nombre en NIC Argentina; su costo anual lo pagás vos directamente."}}, {"@type": "Question", "name": "¿La página o la app queda a mi nombre?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Al terminar el pago, la página, la app y el dominio son tuyos. Te entregamos los accesos para que puedas seguir con nosotros o con quien elijas."}}, {"@type": "Question", "name": "¿Qué tengo que tener listo para empezar?", "acceptedAnswer": {"@type": "Answer", "text": "Solo tu idea. Si tenés logo, fotos y textos, mejor; si no, te ayudamos a armarlos. Contanos qué hacés, para quién es y si tenés una fecha en mente."}}, {"@type": "Question", "name": "¿Trabajan con clientes de otras ciudades?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Estamos en Buenos Aires y trabajamos con clientes de todo el país por videollamada, mail y WhatsApp."}}]}
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -156,6 +157,16 @@ input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var
 .qf .acts{margin-top:0;align-items:center}
 .qf .st{font-size:15px;color:#c3cad1}
 .qf .st.ok{color:#7ee2a0}.qf .st.err{color:#ff9a92}
+.faq .qa{display:grid;gap:10px;max-width:52em}
+.faq details{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 48px 16px 18px;font-weight:600;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font:700 22px/1 Saira,sans-serif;color:var(--red-txt)}
+.faq details[open] summary::after{content:"−"}
+.faq summary:focus-visible{outline:2px solid var(--red-txt);outline-offset:2px;border-radius:10px}
+.faq details p{padding:0 18px 18px;color:var(--soft)}
+.faq .qmore{margin-top:20px;color:var(--soft)}
+.faq .qmore a{color:var(--red-txt);font-weight:600}
 .planes{border-bottom:1px solid var(--line)}
 .pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 @media(max-width:1100px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -248,6 +259,7 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
     </div>
     <a class="l" href="#lu">LU</a>
     <a class="l" href="#planes">Precios</a>
+    <a class="l" href="#preguntas">Preguntas</a>
     <a class="l" href="#nosotros">Quiénes somos</a>
     <a class="l" href="#contacto">Contacto</a>
   </div>
@@ -372,6 +384,20 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
     <article class="plan"><h3>Contenido para lanzar</h3><p class="pt">Para dar a conocer tu producto o tu negocio.</p><ul><li>Video de presentación vertical y horizontal</li><li>Carrusel para Instagram</li><li>Textos para cada red social</li><li>Banner y foto de perfil</li></ul><p class="pr"><b>Desde $120.000</b><span>US$ 70 · hasta 2 cuotas sin interés</span></p><p class="pz">Entrega en 1 a 2 semanas</p><button class="pri" type="button" data-plan="Videos y contenido">Pedir presupuesto</button></article>
     <article class="plan"><h3>Mantenimiento mensual</h3><p class="pt">Para que tu página o app siga funcionando bien.</p><ul><li>Publicación y copia de seguridad del código</li><li>Cambios chicos todos los meses</li><li>Actualizaciones de seguridad</li><li>Atención por mail</li></ul><p class="pr"><b>$25.000 por mes</b><span>US$ 15 por mes · débito automático</span></p><p class="pz">Sin permanencia: lo cancelás cuando quieras</p><button class="pri" type="button" data-plan="Mantenimiento mensual">Pedir presupuesto</button></article>
   </div>
+</div></section>
+
+<section class="band alt faq" id="preguntas"><div class="in">
+  <div class="head"><div><div class="kick">Preguntas frecuentes</div><h2>Lo que más nos preguntan</h2></div></div>
+  <div class="qa">
+    <details><summary>¿Cuánto tarda en estar lista?</summary><p>Una página web, entre 2 y 4 semanas. Una app, desde 6 semanas. Los videos y el contenido para redes, entre 1 y 2 semanas. Al darte el presupuesto te pasamos una fecha de entrega para tu proyecto.</p></details>
+    <details><summary>¿Cómo se paga?</summary><p>Por transferencia bancaria o Mercado Pago. Se paga una parte al empezar y el resto en cuotas sin interés: hasta 3 cuotas en páginas web y hasta 6 en apps.</p></details>
+    <details><summary>¿Puedo pedir cambios?</summary><p>Sí. Antes de programar te mostramos el diseño para que lo apruebes, y durante el trabajo vas probando versiones y pidiendo ajustes. Después de la entrega, los cambios chicos de todos los meses entran en el mantenimiento mensual.</p></details>
+    <details><summary>¿Necesito tener dominio y alojamiento?</summary><p>No. Publicamos tu página en internet sin costo de alojamiento. Si querés una dirección propia, como tunegocio.com.ar, te ayudamos a registrarla a tu nombre en NIC Argentina; su costo anual lo pagás vos directamente.</p></details>
+    <details><summary>¿La página o la app queda a mi nombre?</summary><p>Sí. Al terminar el pago, la página, la app y el dominio son tuyos. Te entregamos los accesos para que puedas seguir con nosotros o con quien elijas.</p></details>
+    <details><summary>¿Qué tengo que tener listo para empezar?</summary><p>Solo tu idea. Si tenés logo, fotos y textos, mejor; si no, te ayudamos a armarlos. Contanos qué hacés, para quién es y si tenés una fecha en mente.</p></details>
+    <details><summary>¿Trabajan con clientes de otras ciudades?</summary><p>Sí. Estamos en Buenos Aires y trabajamos con clientes de todo el país por videollamada, mail y WhatsApp.</p></details>
+  </div>
+  <p class="qmore">¿Tenés otra pregunta? <a href="#contacto">Escribinos</a> y te respondemos.</p>
 </div></section>
 
 <section class="band" id="nosotros"><div class="in dir">
