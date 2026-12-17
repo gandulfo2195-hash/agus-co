@@ -9,7 +9,7 @@
       "id": "contigo",
       "nombre": "CONTIGO",
       "tipo": "app",
-      "estado": "Prueba cerrada en Google Play · Web abierta",
+      "estado": "Disponible en Google Play · Web abierta",
       "color": "#e8251a",
       "resumen": "App para Android y navegador, para personas con discapacidad, sus familias y los profesionales que las acompañan, con LU, una asistente que habla y escucha.",
       "detalle": "CONTIGO acompaña la vida diaria: rutina del día, medicamentos, turnos médicos, emergencias y ayuda para calmarse. También se puede usar desde cualquier navegador, en la compu o el celular, sin instalar nada. Tiene 32 pantallas y cada persona elige las secciones que quiere usar. Los datos quedan en el celular y la copia en la nube es opcional. Incluye una cuenta profesional para terapeutas, médicos y acompañantes.",
@@ -32,24 +32,26 @@
       "enlace": "https://contigo-web.pages.dev",
       "img": "img/CONTIGO_01_conoce_contigo.jpg",
       "videos": true,
-      "version": "231.0",
-      "enlaceTxt": "Usar CONTIGO en el navegador"
+      "enlaceTxt": "Usar CONTIGO en el navegador",
+      "play": "https://play.google.com/store/apps/details?id=com.contigo"
     },
     {
       "id": "lugares-para-todos",
       "nombre": "Lugares Para Todos",
       "tipo": "web",
-      "estado": "Publicada · etapa 1",
+      "estado": "Publicada",
       "color": "#123a6b",
-      "resumen": "Página web para encontrar lugares accesibles en toda la Argentina: comida, cines, shoppings, paseos y destinos para viajar, para personas con discapacidad y sus familias.",
-      "detalle": "Lugares Para Todos muestra más de 80.000 lugares de todo el país en un mapa, con información de accesibilidad para cada discapacidad. Tiene un modo para salir cerca y otro para vacaciones y viajes, y un registro donde hoteles, agencias y comercios cuentan para qué discapacidades y edades están preparados. Es un proyecto de AGUS C.O., relacionado con la app CONTIGO.",
+      "resumen": "Página web para encontrar lugares accesibles en toda la Argentina: hoteles, restaurantes, comercios, salud y deportes, para personas con discapacidad y sus familias.",
+      "detalle": "Lugares Para Todos muestra más de 100.000 lugares de todo el país en un mapa, con información de accesibilidad para cada discapacidad. Se busca por ciudad o con la ubicación del celular, en cuatro secciones: Viajes, Comercios, Salud y Deportes. La gente puede contar cómo es cada lugar y avisar cómo está la fila en ese momento, y los negocios pueden aparecer primero con el plan Destacado. Es un proyecto de AGUS C.O., relacionado con la app CONTIGO.",
       "funciones": [
         "Buscar en cualquier ciudad o barrio, o con la ubicación del celular",
-        "Modo «Salir cerca» y modo «Vacaciones y viajes»",
-        "Filtro por tipo de discapacidad y para familias",
+        "Secciones Viajes, Comercios, Salud y Deportes",
+        "Filtro por tipo de discapacidad e interruptor «Solo lugares accesibles»",
         "Mapa con colores según la accesibilidad de cada lugar",
-        "Ficha de cada lugar con horarios y cómo llegar",
-        "Registro de lugares y empresas accesibles"
+        "Ficha de cada lugar con horarios, cómo llegar y botón para compartir",
+        "«¿Estuviste?»: la gente cuenta cómo es la accesibilidad",
+        "Fila en vivo: cómo está la espera ahora",
+        "Plan Destacado para que los negocios aparezcan primero"
       ],
       "tec": [
         "HTML, CSS y JavaScript",
