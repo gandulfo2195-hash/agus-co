@@ -33,7 +33,28 @@
       "img": "img/CONTIGO_01_conoce_contigo.webp",
       "videos": true,
       "enlaceTxt": "Usar CONTIGO en el navegador",
-      "play": "https://play.google.com/store/apps/details?id=com.contigo"
+      "play": "https://play.google.com/store/apps/details?id=com.contigo",
+      "poster": "img/CONTIGO_01_conoce_contigo.webp",
+      "cifras": [
+        [
+          "32",
+          "pantallas"
+        ],
+        [
+          "25",
+          "videos tutoriales"
+        ],
+        [
+          "Gratis",
+          "en Android y en la web"
+        ]
+      ],
+      "destacadas": [
+        "LU, una asistente que escucha y habla",
+        "Emergencias: llamar, avisar y compartir la ubicación",
+        "Medicamentos, turnos y rutina del día con avisos",
+        "Modo cuidador y cuenta para profesionales"
+      ]
     },
     {
       "id": "lugares-para-todos",
@@ -61,7 +82,28 @@
       ],
       "enlace": "https://lugaresparatodos.pages.dev",
       "img": "img/lugares-para-todos.webp",
-      "video": "lugares"
+      "video": "lugares",
+      "poster": "img/LUGARES_01_conoce_lugares_para_todos.webp",
+      "cifras": [
+        [
+          "+100.000",
+          "lugares en el mapa"
+        ],
+        [
+          "4",
+          "secciones"
+        ],
+        [
+          "80",
+          "ciudades con página propia"
+        ]
+      ],
+      "destacadas": [
+        "Hoteles, comercios, salud y deportes en un mapa",
+        "Filtro por tipo de discapacidad",
+        "La gente cuenta cómo es cada lugar y cómo está la fila",
+        "Plan Destacado para que los negocios aparezcan primero"
+      ]
     },
     {
       "id": "lu",
@@ -93,7 +135,25 @@
       "enlace": "https://lu-personal.gandulfo2195.workers.dev",
       "enlaceTxt": "Abrir LU (si ya tenés tu clave)",
       "img": "img/LU_01_conoce_lu.webp",
-      "video": "lu"
+      "video": "lu",
+      "poster": "img/LU_01_conoce_lu.webp",
+      "cifras": [
+        [
+          "3",
+          "formas de usarla: navegador, Android y PC"
+        ]
+      ],
+      "destacadas": [
+        "Se activa cuando le decís «LU» y te responde con voz",
+        "Busca en internet, da el clima y pone recordatorios",
+        "Se acuerda de lo que le contás y lo olvida si se lo pedís",
+        "Se puede hacer a medida para tu empresa"
+      ],
+      "pedir": {
+        "txt": "Pedí tu LU",
+        "plan": "Quiero usar LU"
+      },
+      "nota": "La pedís con el formulario y, cuando la aprobamos, te llega el acceso por mail. Si ya tenés CONTIGO, LU ya está con vos."
     }
   ]
 }
